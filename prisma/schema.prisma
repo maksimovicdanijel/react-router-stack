@@ -1,0 +1,146 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "darwin-arm64"]
+}
+
+generator erd {
+  provider = "prisma-erd-generator"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id                  String                @id @default(uuid())
+  name                String
+  organizationAccount OrganizationAccount[]
+  expense             Expense[]
+  category            Category[]
+
+  @@map("organization")
+  OrganizationInvite OrganizationInvite[]
+}
+
+enum OrganizationAccountRole {
+  admin
+  member
+}
+
+model OrganizationAccount {
+  id                  String                  @id @default(uuid())
+  organizationId      String
+  userId              String
+  role                OrganizationAccountRole
+  organization        Organization            @relation(fields: [organizationId], references: [id])
+  user                User                    @relation(fields: [userId], references: [id])
+  invitedById         String?
+  invitedBy           OrganizationAccount?    @relation("invitedBy", fields: [invitedById], references: [id])
+  organizationAccount OrganizationAccount[]   @relation("invitedBy")
+  expense             Expense[]
+
+  @@unique([organizationId, userId])
+  @@map("organization_account")
+  OrganizationInvite OrganizationInvite[]
+}
+
+model OrganizationInvite {
+  id                    String               @id @default(uuid())
+  email                 String
+  organizationId        String
+  organization          Organization         @relation(fields: [organizationId], references: [id])
+  token                 String               @unique
+  createdAt             DateTime             @default(now())
+  status                InviteStatus         @default(pending)
+  organizationAccountId String?
+  organizationAccount   OrganizationAccount? @relation(fields: [organizationAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, email])
+  @@map("organization_invite")
+}
+
+enum InviteStatus {
+  pending
+  accepted
+  declined
+}
+
+model Expense {
+  id             String              @id @default(uuid())
+  name           String
+  amount         Int
+  createdAt      DateTime
+  updatedAt      DateTime            @default(now()) @updatedAt
+  date           DateTime
+  categoryId     String
+  category       Category            @relation(fields: [categoryId], references: [id])
+  createdById    String
+  createdBy      OrganizationAccount @relation(fields: [createdById], references: [id])
+  organizationId String
+  organization   Organization        @relation(fields: [organizationId], references: [id])
+
+  @@map("expense")
+}
+
+model Category {
+  id                    String              @id @default(uuid())
+  expenses              Expense[]
+  name                  String
+  organizationId        String
+  organization          Organization        @relation(fields: [organizationId], references: [id])
+
+  @@map("category")
+}
+
+enum IdentityProvider {
+  email
+  google
+}
+
+model User {
+  id                   String                @id @default(uuid())
+  firstName            String
+  lastName             String
+  email                String                @unique
+  password             String
+  avatar               String?
+  createdAt            DateTime
+  updatedAt            DateTime              @default(now()) @updatedAt
+  resetPasswordToken   String?
+  locale               String?               @default("en")
+  theme                String?               @default("system")
+  session              Session[]
+  identity             Identity[]
+  organizationAccounts OrganizationAccount[]
+
+  @@map("user")
+}
+
+model Identity {
+  id         String           @id @default(uuid())
+  userId     String
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider   IdentityProvider
+  providerId String
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @default(now()) @updatedAt
+
+  @@unique([userId, provider])
+  @@map("identity")
+}
+
+model Session {
+  id      String   @id @default(uuid())
+  userId  String
+  expires DateTime
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
+}

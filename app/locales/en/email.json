@@ -1,0 +1,7 @@
+{
+  "reset-password": {
+    "title": "Reset password",
+    "description": "You have requested to reset your password. Please click the button below to reset it.",
+    "button": "Reset password"
+  }
+}

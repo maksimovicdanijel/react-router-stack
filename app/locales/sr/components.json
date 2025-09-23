@@ -1,0 +1,62 @@
+{
+  "add-category-modal": {
+    "title": "Dodaj novu katerogiju",
+    "description": "Hajde da pratimo ovu kategoriju troškova.",
+    "name-label": "Ime",
+    "name-placeholder": "Ime kategorije",
+    "name-required": "Ime kategorije je obavezno polje",
+    "cancel-button": "Odustani",
+    "add-button": "Dodaj"
+  },
+  "sidebar": {
+    "keyboard-shortcut-description": "Uključi/isključi bočnu traku",
+    "toggle-tooltip": "Uključi/isključi bočnu traku ({{shortcut}})"
+  },
+  "pagination": {
+    "ellipsis": "Još stranica"
+  },
+  "multi-select": {
+    "no-results": "Nema pronađenih rezultata.",
+    "select-all": "Obeleži sve",
+    "clear": "Poništi",
+    "close": "Zatvori",
+    "search": "Pretraga...",
+    "default-placeholder": "Obeležite opcije"
+  },
+  "date-picker": {
+    "pick-date": "Izaberite datum"
+  },
+  "nav-user": {
+    "log-out": "Odjavite se"
+  },
+  "expense-form": {
+    "name-label": "Naziv",
+    "name-placeholder": "Na šta ste potrošili novac?",
+    "amount-label": "Iznos",
+    "amount-placeholder": "Koliko ste novca potrošili?",
+    "category-label": "Kategorija",
+    "category-placeholder": "Izaberite kategoriju",
+    "add-category-button": "Dodajte kategoriju",
+    "category-select-label": "Kategorije",
+    "empty-categories-button": "Nema nijedne kategorije, dodajte jednu",
+    "date-label": "Datum",
+    "add-expense-button": "Dodaj trošak",
+    "edit-expense-button": "Izmeni trošak"
+  },
+  "delete-expense-modal": {
+    "title": "Da li ste sigurni?",
+    "description": "Ovaj postupak se ne može poništiti. Trošak će trajno biti obrisan.",
+    "cancel-button": "Odustani",
+    "confirm-button": "Obriši"
+  },
+  "app-sidebar": {
+    "dashboard-label": "Kontrolna tabla",
+    "expenses-label": "Troškovi",
+    "accounts-label": "Računi",
+    "budgets-label": "Budžeti",
+    "reports-label": "Izveštaji",
+    "settings-label": "Podešavanja",
+    "settings-general-label": "Opšta",
+    "settings-team-label": "Deljenje"
+  }
+}

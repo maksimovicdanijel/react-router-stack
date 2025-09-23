@@ -1,0 +1,61 @@
+{
+  "add-category-modal": {
+    "title": "Add new expense category",
+    "description": "Let's track this expense category",
+    "name-label": "Name",
+    "name-placeholder": "Name of the category",
+    "name-required": "Please provide a name for the category",
+    "cancel-button": "Cancel",
+    "add-button": "Add"
+  },
+  "sidebar": {
+    "keyboard-shortcut-description": "Toggle sidebar"
+  },
+  "pagination": {
+    "ellipsis": "More pages"
+  },
+  "multi-select": {
+    "no-results": "No results found.",
+    "select-all": "Select All",
+    "clear": "Clear",
+    "close": "Close",
+    "search": "Search...",
+    "default-placeholder": "Select options"
+  },
+  "date-picker": {
+    "pick-date": "Pick a date"
+  },
+  "nav-user": {
+    "log-out": "Log out"
+  },
+  "expense-form": {
+    "name-label": "Name",
+    "name-placeholder": "What did you spend money on?",
+    "amount-label": "Amount",
+    "amount-placeholder": "How much did you spend?",
+    "category-label": "Category",
+    "category-placeholder": "Select a category",
+    "add-category-button": "Add a category",
+    "category-select-label": "Categories",
+    "empty-categories-button": "There are no categories, add one",
+    "date-label": "Date",
+    "add-expense-button": "Add expense",
+    "edit-expense-button": "Edit expense"
+  },
+  "delete-expense-modal": {
+    "title": "Are you sure?",
+    "description": "This action cannot be undone. This will permanently delete the expense.",
+    "cancel-button": "Cancel",
+    "confirm-button": "Delete"
+  },
+  "app-sidebar": {
+    "dashboard-label": "Dashboard",
+    "expenses-label": "Expenses",
+    "accounts-label": "Accounts",
+    "budgets-label": "Budgets",
+    "reports-label": "Reports",
+    "settings-label": "Settings",
+    "settings-general-label": "General",
+    "settings-team-label": "Team"
+  }
+}

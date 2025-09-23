@@ -1,0 +1,7 @@
+{
+  "reset-password": {
+    "title": "Promena lozinke",
+    "description": "Zahtevali ste promenu lozinke. Molimo Vas kliknite na dugme ispod kako biste postavili novu lozinku.",
+    "button": "Postavi novu lozinku"
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "settings": {
+    "title": "Podešavanja",
+    "profile-picture": "Profilna slika",
+    "first-name": "Ime",
+    "last-name": "Prezime",
+    "email": "Email",
+    "password": "Lozinka",
+    "new-password": "Nova lozinka",
+    "errors": {
+      "first-name-required": "Molimo unesite svoje ime",
+      "last-name-required": "Molimo unesite svoje prezime",
+      "password-too-short": "Lozinka treba da ima najmanje 8 karaktera"
+    },
+    "locale": "Jezik",
+    "theme": "Tema",
+    "update": "Izmeni",
+    "danger-zone": "Opasna zona",
+    "delete-account": "Obriši nalog",
+    "delete-account-button": "Obriši nalog",
+    "delete-account-description": "Brisanje naloga se ne može poništiti. Budite sigurni da želite da obrišete nalog.",
+    "success-toast-title": "Podešavanja izmenjena",
+    "success-toast-description": "Uspešno ste izmenili podešavanja",
+    "success-delete-toast-title": "Nalog izbrisan",
+    "success-delete-toast-description": "Uspešno ste obrisali svoj nalog",
+    "delete-account-modal": {
+      "title": "Da li ste sigurni?",
+      "description": "Brisanje naloga se ne može poništiti. Budite sigurni da želite da obrišete nalog.",
+      "cancel-button": "Odustani",
+      "confirm-button": "Obriši nalog"
+    },
+    "share": {
+      "title": "Deljenje troškova",
+      "can-share-expenses": "Možete deliti svoje troškove pozivanjem drugih osoba.",
+      "button": "Podeli troškove",
+      "description": "Podelite svoje troškove sa prijateljima",
+      "email-field-label": "Email",
+      "role-field-label": "Uloga",
+      "role-admin": "Administrator",
+      "role-member": "Član",
+      "cancel": "Odustani",
+      "confirm": "Pozovi",
+      "errors": {
+        "title": "Pozivnica nije poslata",
+        "email-required": "Molimo unesite email",
+        "email-invalid": "Molimo unesite ispravan email",
+        "role-required": "Molimo izaberite ulogu",
+        "invitation-failed": "Nismo mogli da pošaljemo pozivnicu"
+      },
+      "success": "Pozivnica poslata",
+      "success-description": "Pozivnica je uspešno poslata",
+      "invites-heading": "Pozivnice",
+      "status": {
+        "pending": "Na čekanju",
+        "accepted": "Prihvaćeno",
+        "declined": "Odbijeno"
+      },
+      "actions": {
+        "resend": "Pošalji ponovo",
+        "cancel": "Otkaži",
+        "delete": "Obriši",
+        "change-role": "Promeni ulogu",
+        "remove": "Ukloni"
+      },
+      "delete": {
+        "title": "Obriši pozivnicu",
+        "description": "Da li ste sigurni da želite da obrišete ovu pozivnicu? Ova akcija se ne može poništiti.",
+        "cancel": "Odustani",
+        "confirm": "Obriši",
+        "success": "Pozivnica uspešno obrisana",
+        "success-description": "Pozivnica je uklonjena iz vašeg tima"
+      },
+      "remove": {
+        "title": "Ukloni člana tima",
+        "description": "Da li ste sigurni da želite da uklonite ovog člana tima? Oni će izgubiti pristup timu i svim njegovim podacima.",
+        "cancel": "Odustani",
+        "confirm": "Ukloni",
+        "success": "Član uklonjen",
+        "success-description": "Član tima je uspešno uklonjen."
+      },
+      "edit-role": {
+        "title": "Promeni ulogu člana",
+        "description": "Promenite ulogu za {{email}}. Ovo će uticati na njihove dozvole u timu.",
+        "role-label": "Uloga",
+        "select-role": "Izaberite ulogu",
+        "cancel": "Odustani",
+        "confirm": "Izmeni ulogu",
+        "success": "Uloga izmenjena",
+        "success-description": "Uloga člana tima je uspešno izmenjena.",
+        "meta": {
+          "title": "Izmeni ulogu za {{email}}",
+          "description": "Izmeni ulogu i dozvole člana tima"
+        }
+      },
+      "members-heading": "Članovi tima",
+      "you": "Vi",
+      "table": {
+        "email": "Email",
+        "status": "Status",
+        "role": "Uloga",
+        "actions": "Akcije",
+        "aria-open-menu": "Otvori meni"
+      },
+      "role": {
+        "admin": "Administrator",
+        "member": "Član"
+      }
+    }
+  },
+  "account-deleted": {
+    "title": "Nalog izbrisan",
+    "message": "Vaš nalog je izbrisan. Žao nam je što odlazite."
+  },
+  "dashboard": {
+    "title": "Kontrolna tabla"
+  },
+  "sign-in": {
+    "page-title": "Prijavite se",
+    "card-title": "Prijava",
+    "card-description": "Unesite svoj email ispod da biste se prijavili na nalog",
+    "email-label": "Email",
+    "email-placeholder": "m@primer.com",
+    "password-label": "Lozinka",
+    "forgot-password": "Zaboravili ste lozinku?",
+    "login-button": "Prijavite se",
+    "google-login-button": "Prijavite se sa Google nalogom",
+    "no-account": "Nemate nalog?",
+    "sign-up": "Registrujte se",
+    "errors": {
+      "invalid-credentials": "Proverite email i lozinku",
+      "login-failed": "Nismo mogli da vas prijavimo",
+      "email-required": "Molimo unesite email",
+      "email-invalid": "Molimo unesite ispravan email",
+      "password-required": "Molimo unesite lozinku"
+    }
+  },
+  "sign-up": {
+    "page-title": "Registracija",
+    "card-title": "Kreirajte nalog",
+    "card-description": "Unesite svoje podatke da biste kreirali nalog",
+    "email-label": "Email",
+    "email-placeholder": "john.doe@example.com",
+    "password-label": "Lozinka",
+    "password-placeholder": "••••••••",
+    "confirm-password-label": "Potvrda lozinke",
+    "confirm-password-placeholder": "••••••••",
+    "signup-button": "Kreiraj nalog",
+    "already-have-account": "Već imate nalog?",
+    "sign-in": "Prijavite se",
+    "errors": {
+      "signup-failed": "Nismo mogli da kreiramo vaš nalog",
+      "email-required": "Molimo unesite email",
+      "email-invalid": "Molimo unesite ispravan email",
+      "password-required": "Molimo unesite lozinku",
+      "password-min-length": "Lozinka treba da ima najmanje 8 karaktera",
+      "confirm-password-required": "Molimo potvrdite lozinku",
+      "passwords-dont-match": "Lozinke se ne podudaraju"
+    }
+  },
+  "reset-password": {
+    "page-title": "Resetovanje lozinke",
+    "card-title": "Resetovanje lozinke",
+    "card-description": "Unesite svoj email ispod da biste resetovali lozinku",
+    "email-label": "Email",
+    "email-placeholder": "m@primer.com",
+    "submit-button": "Pošaljite mi link za resetovanje",
+    "success": {
+      "title": "Email poslat!",
+      "description": "Poslali smo email sa linkom za resetovanje. Molimo proverite svoj email."
+    },
+    "errors": {
+      "email-required": "Email je obavezan"
+    }
+  },
+  "new-password": {
+    "page-title": "Nova lozinka",
+    "card-title": "Postavite novu lozinku",
+    "card-description": "Unesite novu lozinku ispod.",
+    "new-password-label": "Nova lozinka",
+    "new-password-placeholder": "********",
+    "submit-button": "Postavite novu lozinku",
+    "expired-link": "Vaš link za resetovanje lozinke je istekao.",
+    "errors": {
+      "password-required": "Molimo unesite lozinku",
+      "password-too-short": "Lozinka treba da ima najmanje 8 karaktera",
+      "reset-failed": "Nismo mogli da resetujemo vašu lozinku",
+      "invalid-reset-link": "Link za resetovanje je nevažeći"
+    },
+    "success": {
+      "message": "Lozinka promenjena",
+      "description": "Uspešno ste promenili lozinku"
+    }
+  },
+  "expenses": {
+    "title": "Troškovi",
+    "subtitle": "Pregled svih vaših troškova",
+    "add-expense": "Dodaj trošak",
+    "search-placeholder": "Pretraži po imenu",
+    "table-headers": {
+      "name": "Ime",
+      "date": "Datum",
+      "amount": "Iznos",
+      "category": "Kategorija",
+      "actions": "Akcije"
+    },
+    "actions": {
+      "edit": "Izmeni",
+      "delete": "Obriši"
+    },
+    "edit": {
+      "title": "Izmeni trošak",
+      "not-found": "Trošak nije pronađen",
+      "success-toast": {
+        "message": "Trošak izmenjen",
+        "description": "Uspešno ste izmenili trošak"
+      }
+    },
+    "new": {
+      "title": "Novi trošak",
+      "description": "Dodajte novi trošak",
+      "success-toast": {
+        "message": "Trošak dodat",
+        "description": "Uspešno ste dodali trošak"
+      }
+    },
+    "delete": {
+      "title": "Da li ste sigurni?",
+      "description": "Ova akcija se ne može poništiti. Ovim ćete trajno obrisati trošak.",
+      "cancel": "Odustani",
+      "confirm": "Obriši",
+      "success-toast": {
+        "message": "Trošak obrisan",
+        "description": "Uspešno ste obrisali trošak"
+      }
+    },
+    "share": {
+      "title": "Deljenje troškova",
+      "can-share-expenses": "Možete deliti svoje troškove pozivanjem drugih osoba.",
+      "button": "Podeli troškove",
+      "description": "Podelite svoje troškove sa prijateljima",
+      "email-field-label": "Email",
+      "role-field-label": "Uloga",
+      "role-admin": "Administrator",
+      "role-member": "Član",
+      "cancel": "Odustani",
+      "confirm": "Pozovi",
+      "errors": {
+        "title": "Pozivnica nije poslata",
+        "email-required": "Molimo unesite email",
+        "email-invalid": "Molimo unesite ispravan email",
+        "role-required": "Molimo izaberite ulogu",
+        "invitation-failed": "Nismo mogli da pošaljemo pozivnicu"
+      },
+      "success": "Pozivnica poslata",
+      "success-description": "Pozivnica je uspešno poslata"
+    }
+  },
+  "invite": {
+    "valid": {
+      "title": "Pozvani ste! 🎉",
+      "description": "Pridružite se zajedničkom finansijskom prostoru",
+      "greeting": "Zdravo",
+      "message": "Spremni za zajedničko praćenje troškova?",
+      "accept": "Idemo!",
+      "decline": "Ne, hvala"
+    },
+    "invalid": {
+      "title": "Ups! Link ne radi 🤔",
+      "description": "Ovaj link za pozivnicu je istekao ili više nije važeći",
+      "back_to_home": "Nazad na početnu"
+    },
+    "meta": {
+      "title": "Pozovi člana tima",
+      "description": "Pozovite novog člana tima da se pridruži vašem timu"
+    }
+  },
+  "invite-accepted": {
+    "title": "Dobrodošli u tim! 🎉",
+    "description": "Sada ste deo tima.",
+    "go-to-home": "Počnimo!"
+  }
+}
