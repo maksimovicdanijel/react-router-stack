@@ -6,49 +6,45 @@ import {
 } from '@react-router/dev/routes'
 
 export default [
-  // Auth routes - pathless layout
-  layout('routes/_auth.tsx', [
-    route('sign-in', 'routes/_auth.sign-in.tsx'),
-    route('sign-up', 'routes/_auth.sign-up.tsx'),
-    route('sign-out', 'routes/_auth.sign-out.tsx'),
-    route('reset-password', 'routes/_auth.reset-password.tsx'),
-    route('new-password', 'routes/_auth.new-password.tsx'),
-    route('google', 'routes/_auth.google.ts'),
-    route('google/callback', 'routes/_auth.google.callback.ts'),
+  layout('routes/auth/_layout.tsx', [
+    route('sign-in', 'routes/auth/sign-in.tsx'),
+    route('sign-up', 'routes/auth/sign-up.tsx'),
+    route('sign-out', 'routes/auth/sign-out.tsx'),
+    route('reset-password', 'routes/auth/reset-password.tsx'),
+    route('new-password', 'routes/auth/new-password.tsx'),
+    route('google', 'routes/auth/google/index.ts'),
+    route('google/callback', 'routes/auth/google/callback.ts'),
   ]),
+  route('account-deleted', 'routes/auth/account-deleted.tsx'),
 
-  // Dashboard routes - pathless layout
-  layout('routes/_dashboard.tsx', [
-    route('dashboard', 'routes/_dashboard._index.tsx'),
-    layout('routes/_dashboard.settings.tsx', [
-      route('settings/general', 'routes/_dashboard.settings.general.tsx'),
+  layout('routes/dashboard/_layout.tsx', [
+    route('dashboard', 'routes/dashboard/index.tsx'),
+    layout('routes/dashboard/settings/_layout.tsx', [
+      route('settings/general', 'routes/dashboard/settings/general.tsx'),
       route(
         'settings/delete-account',
-        'routes/_dashboard.settings.delete-account.tsx',
+        'routes/dashboard/settings/delete-account.tsx',
       ),
-      layout('routes/_dashboard.settings.team.tsx', [
-        route(
-          'settings/team/invite',
-          'routes/_dashboard.settings.team.invite.tsx',
-        ),
-        route(
-          'settings/team/edit-role/:id',
-          'routes/_dashboard.settings.team.edit-role.$id.tsx',
-        ),
-        route(
-          'settings/team/delete-invite/:id',
-          'routes/_dashboard.settings.team.delete-invite.$id.tsx',
-        ),
-        route(
-          'settings/team/remove-member/:id',
-          'routes/_dashboard.settings.team.remove-member.$id.tsx',
-        ),
-      ]),
+      route(
+        'settings/team/invite',
+        'routes/dashboard/settings/team/invite.tsx',
+      ),
+      route(
+        'settings/team/edit-role/:id',
+        'routes//dashboard/settings/team/edit-role.tsx',
+      ),
+      route(
+        'settings/team/delete-invite/:id',
+        'routes/dashboard/settings/team/delete-invite.tsx',
+      ),
+      route(
+        'settings/team/remove-member/:id',
+        'routes/dashboard/settings/team/remove-member.tsx',
+      ),
     ]),
   ]),
 
   // Standalone routes
-  route('invite', 'routes/invite.tsx'),
-  route('invite-accepted', 'routes/invite-accepted.tsx'),
-  route('account-deleted', 'routes/account-deleted.tsx'),
+  route('invite', 'routes/invite/index.tsx'),
+  route('invite-accepted', 'routes/invite/invite-accepted.tsx'),
 ] satisfies RouteConfig
