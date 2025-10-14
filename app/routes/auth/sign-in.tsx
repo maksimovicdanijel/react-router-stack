@@ -69,7 +69,7 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (user) {
     return redirectWithNewSession({
-      redirectTo: '/expenses',
+      redirectTo: '/',
       user,
       request,
     })
@@ -84,7 +84,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   const user = await auth(request)
 
   if (user) {
-    return redirect('/expenses')
+    return redirect('/dashboard')
   }
 
   const { toast, headers } = await getToast(request)

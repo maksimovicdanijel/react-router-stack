@@ -25,6 +25,7 @@ export default [
         'settings/delete-account',
         'routes/dashboard/settings/delete-account.tsx',
       ),
+      route('settings/team', 'routes/dashboard/settings/team/index.tsx'),
       route(
         'settings/team/invite',
         'routes/dashboard/settings/team/invite.tsx',

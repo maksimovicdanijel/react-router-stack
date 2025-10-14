@@ -48,26 +48,6 @@ const getLinks: (t: TFunction<'components'>) => MenuItem[] = (t) => [
     icon: <HomeIcon className="size-5" />,
   },
   {
-    path: '/expenses',
-    label: t('app-sidebar.expenses-label'),
-    icon: <BanknotesIcon className="size-5" />,
-  },
-  {
-    path: '/accounts',
-    label: t('app-sidebar.accounts-label'),
-    icon: <CreditCardIcon className="size-5" />,
-  },
-  {
-    path: '/budgets',
-    label: t('app-sidebar.budgets-label'),
-    icon: <ChartPieIcon className="size-5" />,
-  },
-  {
-    path: '/reports',
-    label: t('app-sidebar.reports-label'),
-    icon: <ArrowTrendingUpIcon className="size-5" />,
-  },
-  {
     path: '/settings',
     label: t('app-sidebar.settings-label'),
     icon: <Cog6ToothIcon className="size-5" />,

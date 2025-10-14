@@ -92,8 +92,8 @@ export async function action({ request }: ActionFunctionArgs) {
       inviterName: `${inviter?.firstName} ${inviter?.lastName}`,
       organizationName: organization?.name,
       labels: {
-        title: "You've been invited to Finances",
-        description: 'Join your team to collaborate on tracking expenses.',
+        title: "You've been invited",
+        description: 'Join your team to collaborate.',
         button: 'Accept Invitation',
       },
     })

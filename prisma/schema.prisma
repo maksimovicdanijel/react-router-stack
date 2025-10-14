@@ -22,8 +22,6 @@ model Organization {
   id                  String                @id @default(uuid())
   name                String
   organizationAccount OrganizationAccount[]
-  expense             Expense[]
-  category            Category[]
 
   @@map("organization")
   OrganizationInvite OrganizationInvite[]
@@ -44,7 +42,6 @@ model OrganizationAccount {
   invitedById         String?
   invitedBy           OrganizationAccount?    @relation("invitedBy", fields: [invitedById], references: [id])
   organizationAccount OrganizationAccount[]   @relation("invitedBy")
-  expense             Expense[]
 
   @@unique([organizationId, userId])
   @@map("organization_account")
@@ -70,33 +67,6 @@ enum InviteStatus {
   pending
   accepted
   declined
-}
-
-model Expense {
-  id             String              @id @default(uuid())
-  name           String
-  amount         Int
-  createdAt      DateTime
-  updatedAt      DateTime            @default(now()) @updatedAt
-  date           DateTime
-  categoryId     String
-  category       Category            @relation(fields: [categoryId], references: [id])
-  createdById    String
-  createdBy      OrganizationAccount @relation(fields: [createdById], references: [id])
-  organizationId String
-  organization   Organization        @relation(fields: [organizationId], references: [id])
-
-  @@map("expense")
-}
-
-model Category {
-  id                    String              @id @default(uuid())
-  expenses              Expense[]
-  name                  String
-  organizationId        String
-  organization          Organization        @relation(fields: [organizationId], references: [id])
-
-  @@map("category")
 }
 
 enum IdentityProvider {

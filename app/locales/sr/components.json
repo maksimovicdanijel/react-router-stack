@@ -51,10 +51,6 @@
   },
   "app-sidebar": {
     "dashboard-label": "Kontrolna tabla",
-    "expenses-label": "Troškovi",
-    "accounts-label": "Računi",
-    "budgets-label": "Budžeti",
-    "reports-label": "Izveštaji",
     "settings-label": "Podešavanja",
     "settings-general-label": "Opšta",
     "settings-team-label": "Deljenje"

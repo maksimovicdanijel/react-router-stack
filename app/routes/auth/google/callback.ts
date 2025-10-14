@@ -8,7 +8,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
 
   if (user) {
     return redirectWithNewSession({
-      redirectTo: '/expenses',
+      redirectTo: '/dashboard',
       user,
       request,
     })

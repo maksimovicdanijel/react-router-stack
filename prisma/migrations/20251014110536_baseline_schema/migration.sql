@@ -1,42 +1,11 @@
-/*
-  Warnings:
-
-  - You are about to drop the `Category` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `Expense` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `Identity` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `Session` table. If the table is not empty, all the data it contains will be lost.
-  - You are about to drop the `User` table. If the table is not empty, all the data it contains will be lost.
-
-*/
 -- CreateEnum
 CREATE TYPE "OrganizationAccountRole" AS ENUM ('admin', 'member');
 
--- DropForeignKey
-ALTER TABLE "Expense" DROP CONSTRAINT "Expense_categoryId_fkey";
+-- CreateEnum
+CREATE TYPE "InviteStatus" AS ENUM ('pending', 'accepted', 'declined');
 
--- DropForeignKey
-ALTER TABLE "Expense" DROP CONSTRAINT "Expense_userId_fkey";
-
--- DropForeignKey
-ALTER TABLE "Identity" DROP CONSTRAINT "Identity_userId_fkey";
-
--- DropForeignKey
-ALTER TABLE "Session" DROP CONSTRAINT "Session_userId_fkey";
-
--- DropTable
-DROP TABLE "Category";
-
--- DropTable
-DROP TABLE "Expense";
-
--- DropTable
-DROP TABLE "Identity";
-
--- DropTable
-DROP TABLE "Session";
-
--- DropTable
-DROP TABLE "User";
+-- CreateEnum
+CREATE TYPE "IdentityProvider" AS ENUM ('email', 'google');
 
 -- CreateTable
 CREATE TABLE "organization" (
@@ -52,33 +21,22 @@ CREATE TABLE "organization_account" (
     "organizationId" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "role" "OrganizationAccountRole" NOT NULL,
-    "invitedById" TEXT NOT NULL,
+    "invitedById" TEXT,
 
     CONSTRAINT "organization_account_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
-CREATE TABLE "expense" (
+CREATE TABLE "organization_invite" (
     "id" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "amount" INTEGER NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL,
-    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "date" TIMESTAMP(3) NOT NULL,
-    "categoryId" TEXT NOT NULL,
-    "createdById" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
     "organizationId" TEXT NOT NULL,
+    "token" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "status" "InviteStatus" NOT NULL DEFAULT 'pending',
+    "organizationAccountId" TEXT,
 
-    CONSTRAINT "expense_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "category" (
-    "id" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "organizationAccountId" TEXT NOT NULL,
-
-    CONSTRAINT "category_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "organization_invite_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -93,6 +51,7 @@ CREATE TABLE "user" (
     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "resetPasswordToken" TEXT,
     "locale" TEXT DEFAULT 'en',
+    "theme" TEXT DEFAULT 'system',
 
     CONSTRAINT "user_pkey" PRIMARY KEY ("id")
 );
@@ -122,6 +81,12 @@ CREATE TABLE "session" (
 CREATE UNIQUE INDEX "organization_account_organizationId_userId_key" ON "organization_account"("organizationId", "userId");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "organization_invite_token_key" ON "organization_invite"("token");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "organization_invite_organizationId_email_key" ON "organization_invite"("organizationId", "email");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "user_email_key" ON "user"("email");
 
 -- CreateIndex
@@ -134,19 +99,13 @@ ALTER TABLE "organization_account" ADD CONSTRAINT "organization_account_organiza
 ALTER TABLE "organization_account" ADD CONSTRAINT "organization_account_userId_fkey" FOREIGN KEY ("userId") REFERENCES "user"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "organization_account" ADD CONSTRAINT "organization_account_invitedById_fkey" FOREIGN KEY ("invitedById") REFERENCES "organization_account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "organization_account" ADD CONSTRAINT "organization_account_invitedById_fkey" FOREIGN KEY ("invitedById") REFERENCES "organization_account"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "expense" ADD CONSTRAINT "expense_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "category"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "organization_invite" ADD CONSTRAINT "organization_invite_organizationId_fkey" FOREIGN KEY ("organizationId") REFERENCES "organization"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "expense" ADD CONSTRAINT "expense_createdById_fkey" FOREIGN KEY ("createdById") REFERENCES "organization_account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "expense" ADD CONSTRAINT "expense_organizationId_fkey" FOREIGN KEY ("organizationId") REFERENCES "organization"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "category" ADD CONSTRAINT "category_organizationAccountId_fkey" FOREIGN KEY ("organizationAccountId") REFERENCES "organization_account"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "organization_invite" ADD CONSTRAINT "organization_invite_organizationAccountId_fkey" FOREIGN KEY ("organizationAccountId") REFERENCES "organization_account"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "identity" ADD CONSTRAINT "identity_userId_fkey" FOREIGN KEY ("userId") REFERENCES "user"("id") ON DELETE CASCADE ON UPDATE CASCADE;

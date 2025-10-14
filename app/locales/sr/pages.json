@@ -31,7 +31,7 @@
     },
     "share": {
       "title": "Deljenje troškova",
-      "can-share-expenses": "Možete deliti svoje troškove pozivanjem drugih osoba.",
+      "can-share": "Možete deliti pozivanjem drugih osoba.",
       "button": "Podeli troškove",
       "description": "Podelite svoje troškove sa prijateljima",
       "email-field-label": "Email",
@@ -191,76 +191,12 @@
       "description": "Uspešno ste promenili lozinku"
     }
   },
-  "expenses": {
-    "title": "Troškovi",
-    "subtitle": "Pregled svih vaših troškova",
-    "add-expense": "Dodaj trošak",
-    "search-placeholder": "Pretraži po imenu",
-    "table-headers": {
-      "name": "Ime",
-      "date": "Datum",
-      "amount": "Iznos",
-      "category": "Kategorija",
-      "actions": "Akcije"
-    },
-    "actions": {
-      "edit": "Izmeni",
-      "delete": "Obriši"
-    },
-    "edit": {
-      "title": "Izmeni trošak",
-      "not-found": "Trošak nije pronađen",
-      "success-toast": {
-        "message": "Trošak izmenjen",
-        "description": "Uspešno ste izmenili trošak"
-      }
-    },
-    "new": {
-      "title": "Novi trošak",
-      "description": "Dodajte novi trošak",
-      "success-toast": {
-        "message": "Trošak dodat",
-        "description": "Uspešno ste dodali trošak"
-      }
-    },
-    "delete": {
-      "title": "Da li ste sigurni?",
-      "description": "Ova akcija se ne može poništiti. Ovim ćete trajno obrisati trošak.",
-      "cancel": "Odustani",
-      "confirm": "Obriši",
-      "success-toast": {
-        "message": "Trošak obrisan",
-        "description": "Uspešno ste obrisali trošak"
-      }
-    },
-    "share": {
-      "title": "Deljenje troškova",
-      "can-share-expenses": "Možete deliti svoje troškove pozivanjem drugih osoba.",
-      "button": "Podeli troškove",
-      "description": "Podelite svoje troškove sa prijateljima",
-      "email-field-label": "Email",
-      "role-field-label": "Uloga",
-      "role-admin": "Administrator",
-      "role-member": "Član",
-      "cancel": "Odustani",
-      "confirm": "Pozovi",
-      "errors": {
-        "title": "Pozivnica nije poslata",
-        "email-required": "Molimo unesite email",
-        "email-invalid": "Molimo unesite ispravan email",
-        "role-required": "Molimo izaberite ulogu",
-        "invitation-failed": "Nismo mogli da pošaljemo pozivnicu"
-      },
-      "success": "Pozivnica poslata",
-      "success-description": "Pozivnica je uspešno poslata"
-    }
-  },
   "invite": {
     "valid": {
       "title": "Pozvani ste! 🎉",
-      "description": "Pridružite se zajedničkom finansijskom prostoru",
+      "description": "Pridružite se zajedničkom prostoru",
       "greeting": "Zdravo",
-      "message": "Spremni za zajedničko praćenje troškova?",
+      "message": "Spremni za saradnju?",
       "accept": "Idemo!",
       "decline": "Ne, hvala"
     },

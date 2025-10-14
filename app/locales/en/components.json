@@ -50,10 +50,6 @@
   },
   "app-sidebar": {
     "dashboard-label": "Dashboard",
-    "expenses-label": "Expenses",
-    "accounts-label": "Accounts",
-    "budgets-label": "Budgets",
-    "reports-label": "Reports",
     "settings-label": "Settings",
     "settings-general-label": "General",
     "settings-team-label": "Team"

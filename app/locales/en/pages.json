@@ -30,10 +30,10 @@
       "confirm-button": "Delete account"
     },
     "share": {
-      "title": "Share expenses",
-      "can-share-expenses": "You can share your expenses by inviting other people.",
-      "button": "Share expenses",
-      "description": "Share your expenses with your friends",
+      "title": "Share",
+      "can-share": "You can share by inviting other people.",
+      "button": "Share",
+      "description": "Share with your friends",
       "email-field-label": "Email",
       "role-field-label": "Role",
       "role-admin": "Admin",
@@ -197,55 +197,12 @@
       "description": "You have successfully changed your password"
     }
   },
-  "expenses": {
-    "title": "Expenses",
-    "subtitle": "Lists all your expenses so far",
-    "add-expense": "Add expense",
-    "search-placeholder": "Search by name",
-    "table-headers": {
-      "name": "Name",
-      "date": "Date",
-      "amount": "Amount",
-      "category": "Category",
-      "actions": "Actions"
-    },
-    "actions": {
-      "edit": "Edit",
-      "delete": "Delete"
-    },
-    "edit": {
-      "title": "Edit expense",
-      "not-found": "Expense not found",
-      "success-toast": {
-        "message": "Expense edited",
-        "description": "You have successfully edited the expense"
-      }
-    },
-    "new": {
-      "title": "New expense",
-      "description": "Let's add a new expense",
-      "success-toast": {
-        "message": "Expense added",
-        "description": "You have successfully added expense"
-      }
-    },
-    "delete": {
-      "title": "Are you sure?",
-      "description": "This action cannot be undone. This will permanently delete the expense.",
-      "cancel": "Cancel",
-      "confirm": "Delete",
-      "success-toast": {
-        "message": "Expense deleted",
-        "description": "You have successfully deleted expense"
-      }
-    }
-  },
   "invite": {
     "valid": {
       "title": "You're invited! 🎉",
-      "description": "Join a shared finances workspace",
+      "description": "Join a shared workspace",
       "greeting": "Hey",
-      "message": "Ready to track expenses together?",
+      "message": "Ready to collaborate together?",
       "accept": "Let's do this!",
       "decline": "No thanks"
     },
