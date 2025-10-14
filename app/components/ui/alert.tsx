@@ -17,7 +17,7 @@ const alertVariants = cva('relative rounded-lg border', {
       lg: 'p-4',
     },
     isNotification: {
-      true: 'z-[100] max-w-[400px] bg-background shadow-lg shadow-black/5',
+      true: 'z-100 max-w-[400px] bg-background shadow-lg shadow-black/5',
       false: '',
     },
   },
