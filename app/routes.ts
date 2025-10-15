@@ -15,28 +15,22 @@ export default [
   layout('routes/dashboard/_layout.tsx', [
     route('dashboard', 'routes/dashboard/index.tsx'),
     layout('routes/dashboard/settings/_layout.tsx', [
-      route('settings/general', 'routes/dashboard/settings/general.tsx'),
-      route(
-        'settings/delete-account',
-        'routes/dashboard/settings/delete-account.tsx',
-      ),
-      route('settings/team', 'routes/dashboard/settings/team/index.tsx'),
-      route(
-        'settings/team/invite',
-        'routes/dashboard/settings/team/invite.tsx',
-      ),
-      route(
-        'settings/team/edit-role/:id',
-        'routes//dashboard/settings/team/edit-role.tsx',
-      ),
-      route(
-        'settings/team/delete-invite/:id',
-        'routes/dashboard/settings/team/delete-invite.tsx',
-      ),
-      route(
-        'settings/team/remove-member/:id',
-        'routes/dashboard/settings/team/remove-member.tsx',
-      ),
+      route('settings/general', 'routes/dashboard/settings/general.tsx', [
+        route('delete-account', 'routes/dashboard/settings/delete-account.tsx'),
+      ]),
+
+      route('settings/team', 'routes/dashboard/settings/team/index.tsx', [
+        route('invite', 'routes/dashboard/settings/team/invite.tsx'),
+        route('edit-role/:id', 'routes//dashboard/settings/team/edit-role.tsx'),
+        route(
+          'delete-invite/:id',
+          'routes/dashboard/settings/team/delete-invite.tsx',
+        ),
+        route(
+          'remove-member/:id',
+          'routes/dashboard/settings/team/remove-member.tsx',
+        ),
+      ]),
     ]),
   ]),
 
