@@ -1,6 +1,8 @@
 import { type RouteConfig, route, layout } from '@react-router/dev/routes'
 
 export default [
+  route('/', 'routes/index.tsx'),
+
   layout('routes/auth/_layout.tsx', [
     route('sign-in', 'routes/auth/sign-in.tsx'),
     route('sign-up', 'routes/auth/sign-up.tsx'),
