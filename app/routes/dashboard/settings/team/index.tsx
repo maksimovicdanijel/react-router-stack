@@ -28,7 +28,6 @@ import {
 } from '~/components/ui/table'
 import { useToast } from '~/components/ui/use-toast'
 
-
 export async function loader({ request }: Route.LoaderArgs) {
   const t = await i18next.getFixedT(request, 'pages')
 

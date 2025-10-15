@@ -31,7 +31,7 @@ export const DeleteAccount = () => {
             <li className="flex items-center justify-between gap-4 py-3">
               <div className="md:w-1/2">
                 <Label>{t('settings.delete-account')}</Label>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   {t('settings.delete-account-description')}
                 </p>
               </div>

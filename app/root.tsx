@@ -10,12 +10,11 @@ import {
 
 import './globals.css'
 
-import  { type Route } from '.react-router/types/app/+types/root'
+import { type Route } from '.react-router/types/app/+types/root'
 import i18next from '~/.server/i18next'
 import { getUserTheme } from '~/.server/theme.server'
 import { ThemeHintCheck } from '~/components/ThemeHint'
 import { Toaster } from '~/components/ui/toaster'
-
 
 export async function loader({ request }: LoaderFunctionArgs) {
   let locale = await i18next.getLocale(request)

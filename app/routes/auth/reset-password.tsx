@@ -22,7 +22,6 @@ import { Label } from '~/components/ui/label'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { cn, getBaseUrl } from '~/lib/utils'
 
-
 export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData()
   const t = await i18next.getFixedT(request, 'pages')

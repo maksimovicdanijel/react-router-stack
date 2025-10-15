@@ -1,9 +1,8 @@
 import { type LoaderFunctionArgs, Outlet } from 'react-router'
-import  { type Route } from '.react-router/types/app/routes/dashboard/+types/_layout'
+import { type Route } from '.react-router/types/app/routes/dashboard/+types/_layout'
 import { isAuthenticated } from '~/.server/auth'
 import { AppSidebar } from '~/components/ui/app-sidebar'
 import { SidebarProvider, SidebarTrigger } from '~/components/ui/sidebar'
-
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { user } = await isAuthenticated(request)
