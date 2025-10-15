@@ -75,7 +75,7 @@ export function AppSidebar({ user }: Props) {
             {
               // eslint-disable-next-line i18next/no-literal-string
             }
-            Finances
+            Your app
           </h1>
         </SidebarGroup>
       </SidebarHeader>
