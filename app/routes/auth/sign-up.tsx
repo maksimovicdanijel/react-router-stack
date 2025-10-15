@@ -96,8 +96,11 @@ export async function loader(args: Route.LoaderArgs) {
     throw redirect('/sign-in')
   }
 
+  const t = await i18next.getFixedT(args.request, 'pages')
+
   return {
     email: signUpCookie.email,
+    pageTitle: t('sign-up.page-title'),
   }
 }
 
@@ -171,7 +174,7 @@ export default function SignUpPage({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <title>Sign up</title>
+      <title>{loaderData.pageTitle}</title>
 
       <div className="flex h-screen items-center justify-center">
         <div className={cn('flex flex-col gap-6', 'w-full max-w-sm px-4')}>

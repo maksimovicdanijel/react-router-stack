@@ -80,9 +80,10 @@ export async function loader({ request }: Route.LoaderArgs) {
     return redirect('/dashboard')
   }
 
+  const t = await i18next.getFixedT(request, 'pages')
   const { toast, headers } = await getToast(request)
 
-  return data({ toast }, { headers })
+  return data({ toast, pageTitle: t('sign-in.page-title') }, { headers })
 }
 
 export default function SignInPage({ loaderData }: Route.ComponentProps) {
@@ -106,7 +107,7 @@ export default function SignInPage({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <title>Sign in</title>
+      <title>{loaderData.pageTitle}</title>
 
       <div className="flex h-screen items-center justify-center">
         <div className={cn('flex flex-col gap-6', 'w-full max-w-sm px-4')}>

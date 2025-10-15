@@ -17,9 +17,13 @@ import { personalSettingsSchema } from '~/schemas/personal-settings'
 export async function loader(args: Route.LoaderArgs) {
   const authData = await isAuthenticated(args.request)
 
+  const t = await i18next.getFixedT(args.request, 'pages')
   const { toast, headers } = await getToast(args.request)
 
-  return data({ user: authData.user, toast }, { headers })
+  return data(
+    { user: authData.user, toast, pageTitle: t('settings.title') },
+    { headers },
+  )
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -107,7 +111,7 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <title>Settings</title>
+      <title>{loaderData.pageTitle}</title>
 
       <div className="mx-auto lg:w-[600px]">
         <h1 className="mb-10 text-2xl font-bold">{t('settings.title')}</h1>
