@@ -4,10 +4,7 @@ import { type TFunction } from 'i18next'
 import { TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import {
-  type ActionFunctionArgs,
-  type LoaderFunctionArgs,
   Form,
-  type MetaFunction,
   redirect,
   useActionData,
   useLoaderData,
@@ -40,6 +37,8 @@ import { Label } from '~/components/ui/label'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { cn } from '~/lib/utils'
 
+import { Route } from '.react-router/types/app/routes/auth/+types/new-password'
+
 const newPasswordSchema = (t: TFunction<'pages'>) =>
   z.object({
     newPassword: z
@@ -48,11 +47,7 @@ const newPasswordSchema = (t: TFunction<'pages'>) =>
     token: z.string(),
   })
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-  return [{ title: data?.pageTitle }]
-}
-
-export async function action({ request }: ActionFunctionArgs) {
+export async function action({ request }: Route.ActionArgs) {
   const t = await i18next.getFixedT(request, 'pages')
   const formData = await request.formData()
 
@@ -80,7 +75,7 @@ export async function action({ request }: ActionFunctionArgs) {
   })
 }
 
-export async function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   const t = await i18next.getFixedT(request, 'pages')
   const url = new URL(request.url)
   const token = url.searchParams.get('token')
@@ -105,10 +100,10 @@ export async function loader({ request }: LoaderFunctionArgs) {
   }
 }
 
-export default function NewPassword() {
+export default function NewPassword({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation('pages')
   const navigation = useNavigation()
-  const data = useLoaderData<typeof loader>()
+  const data = loaderData
   const lastResult = useActionData<typeof action>()
 
   const [form, fields] = useForm<z.infer<ReturnType<typeof newPasswordSchema>>>(
@@ -126,93 +121,97 @@ export default function NewPassword() {
     : []
 
   return (
-    <div className="flex h-screen items-center justify-center">
-      <div className={cn('flex flex-col gap-6')}>
-        {!data?.token ? (
-          <Alert
-            icon={
-              <TriangleAlert
-                className="text-amber-500"
-                size={16}
-                strokeWidth={2}
-              />
-            }
-          >
-            {t('new-password.expired-link')}
-          </Alert>
-        ) : null}
+    <>
+      <title>{loaderData?.pageTitle}</title>
 
-        {data?.token ? (
-          <div className="min-w-96">
-            {newPasswordErrors?.length ? (
-              <Alert
-                icon={
-                  <TriangleAlert
-                    className="text-amber-500"
-                    size={16}
-                    strokeWidth={2}
-                  />
-                }
-              >
-                <AlertContent>
-                  <AlertTitle>
-                    {t('new-password.errors.reset-failed')}
-                  </AlertTitle>
-                  <AlertDescription>{newPasswordErrors[0]}</AlertDescription>
-                </AlertContent>
-              </Alert>
-            ) : null}
+      <div className="flex h-screen items-center justify-center">
+        <div className={cn('flex flex-col gap-6')}>
+          {!data?.token ? (
+            <Alert
+              icon={
+                <TriangleAlert
+                  className="text-amber-500"
+                  size={16}
+                  strokeWidth={2}
+                />
+              }
+            >
+              {t('new-password.expired-link')}
+            </Alert>
+          ) : null}
 
-            <CardHeader className="px-0">
-              <CardTitle className="space-y-0 p-0 text-2xl">
-                {t('new-password.card-title')}
-              </CardTitle>
-              <CardDescription className="p-0">
-                {t('new-password.card-description')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="px-0">
-              <Form
-                method="post"
-                onSubmit={form.onSubmit}
-                id={form.id}
-                noValidate
-              >
-                <div className="flex flex-col gap-6">
-                  <div className="grid gap-2">
-                    <Label htmlFor="new-password">
-                      {t('new-password.new-password-label')}
-                    </Label>
-                    <Input
-                      id="new-password"
-                      type="password"
-                      placeholder={t('new-password.new-password-placeholder')}
-                      name={fields.newPassword.name}
-                      key={fields.newPassword.key}
-                      defaultValue={fields.newPassword.initialValue}
+          {data?.token ? (
+            <div className="min-w-96">
+              {newPasswordErrors?.length ? (
+                <Alert
+                  icon={
+                    <TriangleAlert
+                      className="text-amber-500"
+                      size={16}
+                      strokeWidth={2}
                     />
-                    {fields.newPassword.errors ? (
-                      <FieldError>{fields.newPassword.errors}</FieldError>
-                    ) : null}
+                  }
+                >
+                  <AlertContent>
+                    <AlertTitle>
+                      {t('new-password.errors.reset-failed')}
+                    </AlertTitle>
+                    <AlertDescription>{newPasswordErrors[0]}</AlertDescription>
+                  </AlertContent>
+                </Alert>
+              ) : null}
 
-                    {data?.token ? (
-                      <input type="hidden" name="token" value={data.token} />
-                    ) : null}
+              <CardHeader className="px-0">
+                <CardTitle className="space-y-0 p-0 text-2xl">
+                  {t('new-password.card-title')}
+                </CardTitle>
+                <CardDescription className="p-0">
+                  {t('new-password.card-description')}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="px-0">
+                <Form
+                  method="post"
+                  onSubmit={form.onSubmit}
+                  id={form.id}
+                  noValidate
+                >
+                  <div className="flex flex-col gap-6">
+                    <div className="grid gap-2">
+                      <Label htmlFor="new-password">
+                        {t('new-password.new-password-label')}
+                      </Label>
+                      <Input
+                        id="new-password"
+                        type="password"
+                        placeholder={t('new-password.new-password-placeholder')}
+                        name={fields.newPassword.name}
+                        key={fields.newPassword.key}
+                        defaultValue={fields.newPassword.initialValue}
+                      />
+                      {fields.newPassword.errors ? (
+                        <FieldError>{fields.newPassword.errors}</FieldError>
+                      ) : null}
+
+                      {data?.token ? (
+                        <input type="hidden" name="token" value={data.token} />
+                      ) : null}
+                    </div>
+
+                    <LoadingButton
+                      type="submit"
+                      className="w-full"
+                      loading={navigation.state === 'submitting'}
+                    >
+                      {t('new-password.submit-button')}
+                    </LoadingButton>
                   </div>
-
-                  <LoadingButton
-                    type="submit"
-                    className="w-full"
-                    loading={navigation.state === 'submitting'}
-                  >
-                    {t('new-password.submit-button')}
-                  </LoadingButton>
-                </div>
-              </Form>
-            </CardContent>
-          </div>
-        ) : null}
+                </Form>
+              </CardContent>
+            </div>
+          ) : null}
+        </div>
       </div>
-    </div>
+    </>
   )
 }

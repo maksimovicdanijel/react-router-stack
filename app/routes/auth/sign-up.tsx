@@ -4,15 +4,12 @@ import { Label } from '@radix-ui/react-label'
 import { type TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import {
-  type MetaFunction,
   redirect,
-  type LoaderFunctionArgs,
   Form,
   Link,
   useActionData,
   useLoaderData,
   useNavigation,
-  type ActionFunctionArgs,
 } from 'react-router'
 import { z } from 'zod'
 import {
@@ -47,6 +44,8 @@ import { Input } from '~/components/ui/input'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { Intents } from '~/lib/constants'
 import { cn } from '~/lib/utils'
+
+import { Route } from '.react-router/types/app/routes/auth/+types/sign-up'
 
 const signUpSchema = (t: TFunction<'pages'>) =>
   z
@@ -90,11 +89,7 @@ const signUpSchema = (t: TFunction<'pages'>) =>
 
 type SignUpSchema = z.infer<ReturnType<typeof signUpSchema>>
 
-export const meta: MetaFunction = () => {
-  return [{ title: 'Sign up' }]
-}
-
-export async function loader(args: LoaderFunctionArgs) {
+export async function loader(args: Route.LoaderArgs) {
   await isNotAuthenticated(args.request)
 
   const signUpCookie = await parseSignUpCookie(args.request)
@@ -108,7 +103,7 @@ export async function loader(args: LoaderFunctionArgs) {
   }
 }
 
-export async function action({ request }: ActionFunctionArgs) {
+export async function action({ request }: Route.ActionArgs) {
   const requestClone = request.clone()
   const t = await i18next.getFixedT(request, 'pages')
 
@@ -155,10 +150,10 @@ export async function action({ request }: ActionFunctionArgs) {
   }
 }
 
-export default function SignUpPage() {
+export default function SignUpPage({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation('pages')
   const navigation = useNavigation()
-  const { email } = useLoaderData<typeof loader>()
+  const { email } = loaderData
 
   const lastResult = useActionData<typeof action>()
   const [form, fields] = useForm<SignUpSchema>({
@@ -177,150 +172,157 @@ export default function SignUpPage() {
   const signUpErrors: string[] = []
 
   return (
-    <div className="flex h-screen items-center justify-center">
-      <div className={cn('flex flex-col gap-6', 'w-full max-w-sm px-4')}>
-        {signUpErrors?.length ? (
-          <Alert icon={alertIcons['error']}>
-            <AlertContent>
-              <AlertTitle>{t('sign-up.errors.signup-failed')}</AlertTitle>
-              <AlertDescription>{signUpErrors[0]}</AlertDescription>
-            </AlertContent>
-          </Alert>
-        ) : null}
+    <>
+      <title>Sign up</title>
 
-        <div>
-          <CardHeader className="px-0">
-            <CardTitle className="text-2xl">
-              {t('sign-up.card-title', 'Create your account')}
-            </CardTitle>
-            <CardDescription>
-              {t(
-                'sign-up.card-description',
-                'Enter your details to create your account',
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="px-0">
-            <Form
-              onSubmit={form.onSubmit}
-              id={form.id}
-              noValidate
-              method="post"
-            >
-              <div className="flex flex-col gap-6">
-                <div className="grid gap-2">
-                  <Label htmlFor="email">
-                    {t('sign-up.email-label', 'Email')}
-                  </Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder={t(
-                      'sign-up.email-placeholder',
-                      'john.doe@example.com',
-                    )}
-                    name={fields.email.name}
-                    key={fields.email.key}
-                    defaultValue={email || fields.email.initialValue}
-                    readOnly={!!email}
-                  />
-                  {fields.email.errors ? (
-                    <FieldError>{fields.email.errors}</FieldError>
-                  ) : null}
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="firstName">
-                    {t('sign-up.first-name-label', 'First Name')}
-                  </Label>
-                  <Input
-                    id="firstName"
-                    type="text"
-                    placeholder={t('sign-up.first-name-placeholder', 'John')}
-                    name={fields.firstName.name}
-                    key={fields.firstName.key}
-                    defaultValue={fields.firstName.initialValue}
-                  />
-                  {fields.firstName.errors ? (
-                    <FieldError>{fields.firstName.errors}</FieldError>
-                  ) : null}
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="lastName">
-                    {t('sign-up.last-name-label', 'Last Name')}
-                  </Label>
-                  <Input
-                    id="lastName"
-                    type="text"
-                    placeholder={t('sign-up.last-name-placeholder', 'Doe')}
-                    name={fields.lastName.name}
-                    key={fields.lastName.key}
-                    defaultValue={fields.lastName.initialValue}
-                  />
-                  {fields.lastName.errors ? (
-                    <FieldError>{fields.lastName.errors}</FieldError>
-                  ) : null}
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="password">
-                    {t('sign-up.password-label', 'Password')}
-                  </Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    placeholder={t('sign-up.password-placeholder', '••••••••')}
-                    name={fields.password.name}
-                    key={fields.password.key}
-                    defaultValue={fields.password.initialValue}
-                  />
-                  {fields.password.errors ? (
-                    <FieldError>{fields.password.errors}</FieldError>
-                  ) : null}
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="confirmPassword">
-                    {t('sign-up.confirm-password-label', 'Confirm Password')}
-                  </Label>
-                  <Input
-                    id="confirmPassword"
-                    type="password"
-                    placeholder={t(
-                      'sign-up.confirm-password-placeholder',
-                      '••••••••',
-                    )}
-                    name={fields.confirmPassword.name}
-                    key={fields.confirmPassword.key}
-                    defaultValue={fields.confirmPassword.initialValue}
-                  />
-                  {fields.confirmPassword.errors ? (
-                    <FieldError>{fields.confirmPassword.errors}</FieldError>
-                  ) : null}
-                </div>
+      <div className="flex h-screen items-center justify-center">
+        <div className={cn('flex flex-col gap-6', 'w-full max-w-sm px-4')}>
+          {signUpErrors?.length ? (
+            <Alert icon={alertIcons['error']}>
+              <AlertContent>
+                <AlertTitle>{t('sign-up.errors.signup-failed')}</AlertTitle>
+                <AlertDescription>{signUpErrors[0]}</AlertDescription>
+              </AlertContent>
+            </Alert>
+          ) : null}
 
-                <input
-                  type="hidden"
-                  name="intent"
-                  value={Intents.EMAIL_SIGN_UP}
-                />
+          <div>
+            <CardHeader className="px-0">
+              <CardTitle className="text-2xl">
+                {t('sign-up.card-title', 'Create your account')}
+              </CardTitle>
+              <CardDescription>
+                {t(
+                  'sign-up.card-description',
+                  'Enter your details to create your account',
+                )}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="px-0">
+              <Form
+                onSubmit={form.onSubmit}
+                id={form.id}
+                noValidate
+                method="post"
+              >
+                <div className="flex flex-col gap-6">
+                  <div className="grid gap-2">
+                    <Label htmlFor="email">
+                      {t('sign-up.email-label', 'Email')}
+                    </Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder={t(
+                        'sign-up.email-placeholder',
+                        'john.doe@example.com',
+                      )}
+                      name={fields.email.name}
+                      key={fields.email.key}
+                      defaultValue={email || fields.email.initialValue}
+                      readOnly={!!email}
+                    />
+                    {fields.email.errors ? (
+                      <FieldError>{fields.email.errors}</FieldError>
+                    ) : null}
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="firstName">
+                      {t('sign-up.first-name-label', 'First Name')}
+                    </Label>
+                    <Input
+                      id="firstName"
+                      type="text"
+                      placeholder={t('sign-up.first-name-placeholder', 'John')}
+                      name={fields.firstName.name}
+                      key={fields.firstName.key}
+                      defaultValue={fields.firstName.initialValue}
+                    />
+                    {fields.firstName.errors ? (
+                      <FieldError>{fields.firstName.errors}</FieldError>
+                    ) : null}
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="lastName">
+                      {t('sign-up.last-name-label', 'Last Name')}
+                    </Label>
+                    <Input
+                      id="lastName"
+                      type="text"
+                      placeholder={t('sign-up.last-name-placeholder', 'Doe')}
+                      name={fields.lastName.name}
+                      key={fields.lastName.key}
+                      defaultValue={fields.lastName.initialValue}
+                    />
+                    {fields.lastName.errors ? (
+                      <FieldError>{fields.lastName.errors}</FieldError>
+                    ) : null}
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="password">
+                      {t('sign-up.password-label', 'Password')}
+                    </Label>
+                    <Input
+                      id="password"
+                      type="password"
+                      placeholder={t(
+                        'sign-up.password-placeholder',
+                        '••••••••',
+                      )}
+                      name={fields.password.name}
+                      key={fields.password.key}
+                      defaultValue={fields.password.initialValue}
+                    />
+                    {fields.password.errors ? (
+                      <FieldError>{fields.password.errors}</FieldError>
+                    ) : null}
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="confirmPassword">
+                      {t('sign-up.confirm-password-label', 'Confirm Password')}
+                    </Label>
+                    <Input
+                      id="confirmPassword"
+                      type="password"
+                      placeholder={t(
+                        'sign-up.confirm-password-placeholder',
+                        '••••••••',
+                      )}
+                      name={fields.confirmPassword.name}
+                      key={fields.confirmPassword.key}
+                      defaultValue={fields.confirmPassword.initialValue}
+                    />
+                    {fields.confirmPassword.errors ? (
+                      <FieldError>{fields.confirmPassword.errors}</FieldError>
+                    ) : null}
+                  </div>
 
-                <LoadingButton
-                  type="submit"
-                  className="w-full"
-                  loading={actionIntent === Intents.EMAIL_SIGN_UP}
-                >
-                  {t('sign-up.signup-button', 'Create Account')}
-                </LoadingButton>
+                  <input
+                    type="hidden"
+                    name="intent"
+                    value={Intents.EMAIL_SIGN_UP}
+                  />
+
+                  <LoadingButton
+                    type="submit"
+                    className="w-full"
+                    loading={actionIntent === Intents.EMAIL_SIGN_UP}
+                  >
+                    {t('sign-up.signup-button', 'Create Account')}
+                  </LoadingButton>
+                </div>
+              </Form>
+
+              <div className="mt-4 text-center text-sm">
+                {t('sign-up.already-have-account', 'Already have an account?')}{' '}
+                <Link to="/sign-in" className="underline underline-offset-4">
+                  {t('sign-up.sign-in', 'Sign in')}
+                </Link>
               </div>
-            </Form>
-
-            <div className="mt-4 text-center text-sm">
-              {t('sign-up.already-have-account', 'Already have an account?')}{' '}
-              <Link to="/sign-in" className="underline underline-offset-4">
-                {t('sign-up.sign-in', 'Sign in')}
-              </Link>
-            </div>
-          </CardContent>
+            </CardContent>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   )
 }

@@ -3,15 +3,7 @@ import { parseWithZod } from '@conform-to/zod'
 import { OrganizationAccountRole } from '@prisma/client'
 import { type TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
-import {
-  type ActionFunctionArgs,
-  Form,
-  Link,
-  useActionData,
-  useNavigation,
-  type MetaFunction,
-  type LoaderFunctionArgs,
-} from 'react-router'
+import { Form, Link, useActionData, useNavigation } from 'react-router'
 import { redirectWithSuccess } from 'remix-toast'
 import { z } from 'zod'
 import { isAuthenticated } from '~/.server/auth'
@@ -47,6 +39,7 @@ import {
   SelectValue,
 } from '~/components/ui/select'
 import { getBaseUrl } from '~/lib/utils'
+import { Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/invite'
 
 const inviteSchema = (t: TFunction<'pages'>) =>
   z.object({
@@ -63,7 +56,7 @@ const inviteSchema = (t: TFunction<'pages'>) =>
 
 type InviteSchema = z.infer<ReturnType<typeof inviteSchema>>
 
-export async function action({ request }: ActionFunctionArgs) {
+export async function action({ request }: Route.LoaderArgs) {
   const t = await i18next.getFixedT(request, 'pages')
   const formData = await request.formData()
   const submission = parseWithZod(formData, { schema: inviteSchema(t) })
@@ -111,17 +104,7 @@ export async function action({ request }: ActionFunctionArgs) {
   }
 }
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-  return [
-    { title: data?.meta.title },
-    {
-      name: 'description',
-      content: data?.meta.description,
-    },
-  ]
-}
-
-export async function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   const t = await i18next.getFixedT(request, 'pages')
 
   return {
@@ -132,7 +115,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   }
 }
 
-export default function Invite() {
+export default function Invite({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation('pages')
   const navigation = useNavigation()
   const lastResult = useActionData<typeof action>()
@@ -153,100 +136,105 @@ export default function Invite() {
   })
 
   return (
-    <Dialog open>
-      <DialogContent className="max-w-[500px]">
-        <DialogHeader>
-          <DialogTitle>{t('settings.share.title')}</DialogTitle>
-          <DialogDescription>
-            {t('settings.share.description')}
-          </DialogDescription>
-        </DialogHeader>
+    <>
+      <title>{loaderData.meta.title}</title>
+      <meta name="description" content={loaderData.meta.description} />
 
-        <Form
-          method="post"
-          className="space-y-4"
-          onSubmit={form.onSubmit}
-          id={form.id}
-          noValidate
-          preventScrollReset
-        >
-          <div className="grid grid-cols-3 items-start gap-2">
-            <div className="col-span-2">
-              <Label htmlFor="email">
-                {t('settings.share.email-field-label')}
-              </Label>
-              <Input
-                type="email"
-                id="email"
-                name={fields.email.name}
-                key={fields.email.key}
-                defaultValue={fields.email.initialValue}
-                placeholder="m@example.com"
-                className={
-                  fields.email.dirty && fields.email.errors
-                    ? 'border-error'
-                    : ''
-                }
-              />
-              {fields.email.dirty && fields.email.errors ? (
-                <FieldError>{fields.email.errors}</FieldError>
-              ) : null}
-            </div>
-            <div className="col-span-1">
-              <Label htmlFor="role">
-                {t('settings.share.role-field-label')}
-              </Label>
-              <Select
-                name={fields.role.name}
-                key={fields.role.key}
-                defaultValue={fields.role.initialValue}
-                onValueChange={roleControl.change}
-              >
-                <SelectTrigger
-                  className={fields.role.errors ? 'border-error' : ''}
+      <Dialog open>
+        <DialogContent className="max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle>{t('settings.share.title')}</DialogTitle>
+            <DialogDescription>
+              {t('settings.share.description')}
+            </DialogDescription>
+          </DialogHeader>
+
+          <Form
+            method="post"
+            className="space-y-4"
+            onSubmit={form.onSubmit}
+            id={form.id}
+            noValidate
+            preventScrollReset
+          >
+            <div className="grid grid-cols-3 items-start gap-2">
+              <div className="col-span-2">
+                <Label htmlFor="email">
+                  {t('settings.share.email-field-label')}
+                </Label>
+                <Input
+                  type="email"
+                  id="email"
+                  name={fields.email.name}
+                  key={fields.email.key}
+                  defaultValue={fields.email.initialValue}
+                  placeholder="m@example.com"
+                  className={
+                    fields.email.dirty && fields.email.errors
+                      ? 'border-error'
+                      : ''
+                  }
+                />
+                {fields.email.dirty && fields.email.errors ? (
+                  <FieldError>{fields.email.errors}</FieldError>
+                ) : null}
+              </div>
+              <div className="col-span-1">
+                <Label htmlFor="role">
+                  {t('settings.share.role-field-label')}
+                </Label>
+                <Select
+                  name={fields.role.name}
+                  key={fields.role.key}
+                  defaultValue={fields.role.initialValue}
+                  onValueChange={roleControl.change}
                 >
-                  <SelectValue placeholder="Select role" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={OrganizationAccountRole.admin}>
-                    {t('settings.share.role-admin')}
-                  </SelectItem>
-                  <SelectItem value={OrganizationAccountRole.member}>
-                    {t('settings.share.role-member')}
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-              {fields.role.dirty && fields.role.errors ? (
-                <FieldError>{fields.role.errors}</FieldError>
-              ) : null}
+                  <SelectTrigger
+                    className={fields.role.errors ? 'border-error' : ''}
+                  >
+                    <SelectValue placeholder="Select role" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={OrganizationAccountRole.admin}>
+                      {t('settings.share.role-admin')}
+                    </SelectItem>
+                    <SelectItem value={OrganizationAccountRole.member}>
+                      {t('settings.share.role-member')}
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+                {fields.role.dirty && fields.role.errors ? (
+                  <FieldError>{fields.role.errors}</FieldError>
+                ) : null}
+              </div>
             </div>
-          </div>
 
-          {lastResult?.error ? (
-            <Alert icon={alertIcons['error']}>
-              <AlertContent>
-                <AlertTitle>{t('settings.share.errors.title')}</AlertTitle>
-                <AlertDescription>
-                  {Object.values(lastResult.error)[0]}
-                </AlertDescription>
-              </AlertContent>
-            </Alert>
-          ) : null}
+            {lastResult?.error ? (
+              <Alert icon={alertIcons['error']}>
+                <AlertContent>
+                  <AlertTitle>{t('settings.share.errors.title')}</AlertTitle>
+                  <AlertDescription>
+                    {Object.values(lastResult.error)[0]}
+                  </AlertDescription>
+                </AlertContent>
+              </Alert>
+            ) : null}
 
-          <div className="flex justify-end gap-2">
-            <DialogClose asChild>
-              <Button variant="secondary" asChild>
-                <Link to={'/settings/team'} preventScrollReset>
-                  {t('settings.share.cancel')}
-                </Link>
+            <div className="flex justify-end gap-2">
+              <DialogClose asChild>
+                <Button variant="secondary" asChild>
+                  <Link to={'/settings/team'} preventScrollReset>
+                    {t('settings.share.cancel')}
+                  </Link>
+                </Button>
+              </DialogClose>
+              <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? 'Sending...' : t('settings.share.confirm')}
               </Button>
-            </DialogClose>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Sending...' : t('settings.share.confirm')}
-            </Button>
-          </div>
-        </Form>
-      </DialogContent>
-    </Dialog>
+            </div>
+          </Form>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }

@@ -1,13 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import {
-  useNavigate,
-  Form,
-  redirect,
-  type ActionFunctionArgs,
-  useNavigation,
-  type MetaFunction,
-  type LoaderFunctionArgs,
-} from 'react-router'
+import { useNavigate, Form, redirect, useNavigation } from 'react-router'
 import { redirectWithSuccess } from 'remix-toast'
 import { isAuthenticated } from '~/.server/auth'
 import { deleteInvitation } from '~/.server/db/organization-invite'
@@ -23,18 +15,9 @@ import {
 } from '~/components/ui/dialog'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { Intents } from '~/lib/constants'
+import { Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/delete-invite'
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-  return [
-    { title: data?.meta.title },
-    {
-      name: 'description',
-      content: data?.meta.description,
-    },
-  ]
-}
-
-export async function action({ params, request }: ActionFunctionArgs) {
+export async function action({ params, request }: Route.ActionArgs) {
   const inviteId = params.id
   if (!inviteId) {
     return redirect('/settings/team')
@@ -57,18 +40,20 @@ export async function action({ params, request }: ActionFunctionArgs) {
   return redirect('/settings/team')
 }
 
-export async function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   const t = await i18next.getFixedT(request, 'pages')
 
   return {
     meta: {
-      title: t('settings.share.delete.title'),
-      description: t('settings.share.delete.description'),
+      title: t('settings.share.invite.meta.title'),
+      description: t('settings.share.invite.meta.description'),
     },
   }
 }
 
-export default function DeleteInviteModal() {
+export default function DeleteInviteModal({
+  loaderData,
+}: Route.ComponentProps) {
   const { t } = useTranslation('pages')
   const navigate = useNavigate()
   const navigation = useNavigation()
@@ -82,39 +67,44 @@ export default function DeleteInviteModal() {
   }
 
   return (
-    <Dialog open={true} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>
-            {t('settings.share.delete.title', 'Delete Invitation')}
-          </DialogTitle>
-          <DialogDescription>
-            {t(
-              'settings.share.delete.description',
-              'Are you sure you want to delete this invitation? This action cannot be undone.',
-            )}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter className="gap-2 sm:justify-end">
-          <Button variant="outline" onClick={handleClose}>
-            {t('settings.share.delete.cancel', 'Cancel')}
-          </Button>
-          <Form method="post">
-            <input
-              type="hidden"
-              name="intent"
-              value={Intents.DELETE_INVITATION}
-            />
-            <LoadingButton
-              type="submit"
-              variant="destructive"
-              loading={isDeleting}
-            >
-              {t('settings.share.delete.confirm', 'Delete')}
-            </LoadingButton>
-          </Form>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <>
+      <title>{loaderData.meta.title}</title>
+      <meta name="description" content={loaderData.meta.description} />
+
+      <Dialog open={true} onOpenChange={handleClose}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>
+              {t('settings.share.delete.title', 'Delete Invitation')}
+            </DialogTitle>
+            <DialogDescription>
+              {t(
+                'settings.share.delete.description',
+                'Are you sure you want to delete this invitation? This action cannot be undone.',
+              )}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2 sm:justify-end">
+            <Button variant="outline" onClick={handleClose}>
+              {t('settings.share.delete.cancel', 'Cancel')}
+            </Button>
+            <Form method="post">
+              <input
+                type="hidden"
+                name="intent"
+                value={Intents.DELETE_INVITATION}
+              />
+              <LoadingButton
+                type="submit"
+                variant="destructive"
+                loading={isDeleting}
+              >
+                {t('settings.share.delete.confirm', 'Delete')}
+              </LoadingButton>
+            </Form>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }

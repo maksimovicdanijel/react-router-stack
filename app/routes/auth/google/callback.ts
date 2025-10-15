@@ -1,9 +1,10 @@
-import { type LoaderFunctionArgs } from 'react-router'
 import { redirectWithWarning } from 'remix-toast'
 import { authenticator, redirectWithNewSession } from '~/.server/auth'
 import { STRATEGY_NAME as GOOGLE_STRATEGY_NAME } from '~/.server/auth-strategies/google'
 
-export async function loader({ request }: LoaderFunctionArgs) {
+import { Route } from '.react-router/types/app/routes/auth/google/+types/callback'
+
+export async function loader({ request }: Route.LoaderArgs) {
   const user = await authenticator.authenticate(GOOGLE_STRATEGY_NAME, request)
 
   if (user) {

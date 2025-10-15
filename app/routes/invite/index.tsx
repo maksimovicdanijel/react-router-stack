@@ -3,9 +3,7 @@ import {
   useLoaderData,
   Link,
   redirect,
-  type LoaderFunctionArgs,
   data,
-  type ActionFunctionArgs,
   Form,
   useNavigation,
 } from 'react-router'
@@ -27,8 +25,9 @@ import {
 } from '~/components/ui/card'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { Intents } from '~/lib/constants'
+import { Route } from '.react-router/types/app/routes/invite/+types/index'
 
-export async function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   const token = new URL(request.url).searchParams.get('token')
   if (!token) return redirect('/')
 
@@ -58,7 +57,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   }
 }
 
-export async function action({ request }: ActionFunctionArgs) {
+export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData()
   const intent = formData.get('intent')
   const token = formData.get('token')

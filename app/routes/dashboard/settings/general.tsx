@@ -1,10 +1,8 @@
+import type { Route } from '.react-router/types/app/routes/dashboard/settings/+types/general'
 import { parseWithZod } from '@conform-to/zod'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  type ActionFunctionArgs,
-  type LoaderFunctionArgs,
-  type MetaFunction,
   Outlet,
   data,
   redirectDocument,
@@ -22,11 +20,7 @@ import { useToast } from '~/components/ui/use-toast'
 import { Intents } from '~/lib/constants'
 import { personalSettingsSchema } from '~/schemas/personal-settings'
 
-export const meta: MetaFunction = () => {
-  return [{ title: 'Settings' }]
-}
-
-export async function loader(args: LoaderFunctionArgs) {
+export async function loader(args: Route.LoaderArgs) {
   const authData = await isAuthenticated(args.request)
 
   const { toast, headers } = await getToast(args.request)
@@ -34,7 +28,7 @@ export async function loader(args: LoaderFunctionArgs) {
   return data({ user: authData.user, toast }, { headers })
 }
 
-export async function action({ request }: ActionFunctionArgs) {
+export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData()
   const authData = await isAuthenticated(request)
   const intent = formData.get('intent')
@@ -91,8 +85,8 @@ export async function action({ request }: ActionFunctionArgs) {
   }
 }
 
-export default function Settings() {
-  const { user, toast: toastMessage } = useLoaderData<typeof loader>()
+export default function Settings({ loaderData }: Route.ComponentProps) {
+  const { user, toast: toastMessage } = loaderData
   const { toast } = useToast()
 
   const { t } = useTranslation('pages')
@@ -118,14 +112,18 @@ export default function Settings() {
   }, [toastMessage, toast])
 
   return (
-    <div className="mx-auto lg:w-[600px]">
-      <h1 className="mb-10 text-2xl font-bold">{t('settings.title')}</h1>
-      <div className="flex flex-col gap-8">
-        <PersonalSettings user={user} />
-        <DeleteAccount />
-      </div>
+    <>
+      <title>Settings</title>
 
-      <Outlet />
-    </div>
+      <div className="mx-auto lg:w-[600px]">
+        <h1 className="mb-10 text-2xl font-bold">{t('settings.title')}</h1>
+        <div className="flex flex-col gap-8">
+          <PersonalSettings user={user} />
+          <DeleteAccount />
+        </div>
+
+        <Outlet />
+      </div>
+    </>
   )
 }

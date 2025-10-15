@@ -4,10 +4,8 @@ import {
   useNavigate,
   Form,
   redirect,
-  type ActionFunctionArgs,
   useNavigation,
   useLoaderData,
-  type LoaderFunctionArgs,
   data,
   type MetaFunction,
 } from 'react-router'
@@ -37,8 +35,9 @@ import {
   SelectValue,
 } from '~/components/ui/select'
 import { Intents } from '~/lib/constants'
+import { Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/edit-role'
 
-export async function loader({ params, request }: LoaderFunctionArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
   const t = await i18next.getFixedT(request, 'pages')
 
   const memberId = params.id
@@ -65,7 +64,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
   })
 }
 
-export async function action({ params, request }: ActionFunctionArgs) {
+export async function action({ params, request }: Route.ActionArgs) {
   const memberId = params.id
   if (!memberId) {
     return redirect('/settings/team')
@@ -92,18 +91,13 @@ export async function action({ params, request }: ActionFunctionArgs) {
   return redirect('/settings/team')
 }
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-  return [
-    { title: data?.meta.title },
-    { name: 'description', content: data?.meta.description },
-  ]
-}
-
-export default function EditMemberRoleModal() {
+export default function EditMemberRoleModal({
+  loaderData,
+}: Route.ComponentProps) {
   const { t } = useTranslation('pages')
   const navigate = useNavigate()
   const navigation = useNavigation()
-  const { member } = useLoaderData<typeof loader>()
+  const { member } = loaderData
 
   const isUpdating =
     navigation.state === 'submitting' &&
@@ -114,52 +108,57 @@ export default function EditMemberRoleModal() {
   }
 
   return (
-    <Dialog open={true} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>{t('settings.share.edit-role.title')}</DialogTitle>
-          <DialogDescription>
-            {t('settings.share.edit-role.description', {
-              email: member.user.email,
-            })}
-          </DialogDescription>
-        </DialogHeader>
-        <Form method="post" className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="role">
-              {t('settings.share.edit-role.role-label')}
-            </Label>
-            <Select name="role" defaultValue={member.role} required>
-              <SelectTrigger>
-                <SelectValue
-                  placeholder={t('settings.share.edit-role.select-role')}
-                />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={OrganizationAccountRole.admin}>
-                  {t('settings.share.role.admin')}
-                </SelectItem>
-                <SelectItem value={OrganizationAccountRole.member}>
-                  {t('settings.share.role.member')}
-                </SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <DialogFooter className="gap-2 sm:justify-end">
-            <Button variant="outline" onClick={handleClose} type="button">
-              {t('settings.share.edit-role.cancel')}
-            </Button>
-            <input
-              type="hidden"
-              name="intent"
-              value={Intents.UPDATE_TEAM_MEMBER_ROLE}
-            />
-            <LoadingButton type="submit" loading={isUpdating}>
-              {t('settings.share.edit-role.confirm')}
-            </LoadingButton>
-          </DialogFooter>
-        </Form>
-      </DialogContent>
-    </Dialog>
+    <>
+      <title>{loaderData.meta.title}</title>
+      <meta name="description" content={loaderData.meta.description} />
+
+      <Dialog open={true} onOpenChange={handleClose}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>{t('settings.share.edit-role.title')}</DialogTitle>
+            <DialogDescription>
+              {t('settings.share.edit-role.description', {
+                email: member.user.email,
+              })}
+            </DialogDescription>
+          </DialogHeader>
+          <Form method="post" className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="role">
+                {t('settings.share.edit-role.role-label')}
+              </Label>
+              <Select name="role" defaultValue={member.role} required>
+                <SelectTrigger>
+                  <SelectValue
+                    placeholder={t('settings.share.edit-role.select-role')}
+                  />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={OrganizationAccountRole.admin}>
+                    {t('settings.share.role.admin')}
+                  </SelectItem>
+                  <SelectItem value={OrganizationAccountRole.member}>
+                    {t('settings.share.role.member')}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <DialogFooter className="gap-2 sm:justify-end">
+              <Button variant="outline" onClick={handleClose} type="button">
+                {t('settings.share.edit-role.cancel')}
+              </Button>
+              <input
+                type="hidden"
+                name="intent"
+                value={Intents.UPDATE_TEAM_MEMBER_ROLE}
+              />
+              <LoadingButton type="submit" loading={isUpdating}>
+                {t('settings.share.edit-role.confirm')}
+              </LoadingButton>
+            </DialogFooter>
+          </Form>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }

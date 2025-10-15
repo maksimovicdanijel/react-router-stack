@@ -1,13 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import {
-  useNavigate,
-  Form,
-  redirect,
-  type ActionFunctionArgs,
-  useNavigation,
-  type MetaFunction,
-  type LoaderFunctionArgs,
-} from 'react-router'
+import { useNavigate, Form, redirect, useNavigation } from 'react-router'
 import { redirectWithSuccess } from 'remix-toast'
 import { isAuthenticated } from '~/.server/auth'
 import { removeOrganizationMember } from '~/.server/db/organization-account'
@@ -23,18 +15,9 @@ import {
 } from '~/components/ui/dialog'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { Intents } from '~/lib/constants'
+import { Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/remove-member'
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-  return [
-    { title: data?.meta.title },
-    {
-      name: 'description',
-      content: data?.meta.description,
-    },
-  ]
-}
-
-export async function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   const t = await i18next.getFixedT(request, 'pages')
 
   return {
@@ -45,7 +28,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   }
 }
 
-export async function action({ params, request }: ActionFunctionArgs) {
+export async function action({ params, request }: Route.ActionArgs) {
   const memberId = params.id
   if (!memberId) {
     return redirect('/settings/team')
@@ -68,7 +51,9 @@ export async function action({ params, request }: ActionFunctionArgs) {
   return redirect('/settings/team')
 }
 
-export default function RemoveMemberModal() {
+export default function RemoveMemberModal({
+  loaderData,
+}: Route.ComponentProps) {
   const { t } = useTranslation('pages')
   const navigate = useNavigate()
   const navigation = useNavigation()
@@ -82,34 +67,39 @@ export default function RemoveMemberModal() {
   }
 
   return (
-    <Dialog open={true} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>{t('settings.share.remove.title')}</DialogTitle>
-          <DialogDescription>
-            {t('settings.share.remove.description')}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter className="gap-2 sm:justify-end">
-          <Button variant="outline" onClick={handleClose}>
-            {t('settings.share.remove.cancel')}
-          </Button>
-          <Form method="post">
-            <input
-              type="hidden"
-              name="intent"
-              value={Intents.REMOVE_TEAM_MEMBER}
-            />
-            <LoadingButton
-              type="submit"
-              variant="destructive"
-              loading={isRemoving}
-            >
-              {t('settings.share.remove.confirm')}
-            </LoadingButton>
-          </Form>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <>
+      <title>{loaderData.meta.title}</title>
+      <meta name="description" content={loaderData.meta.description} />
+
+      <Dialog open={true} onOpenChange={handleClose}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>{t('settings.share.remove.title')}</DialogTitle>
+            <DialogDescription>
+              {t('settings.share.remove.description')}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2 sm:justify-end">
+            <Button variant="outline" onClick={handleClose}>
+              {t('settings.share.remove.cancel')}
+            </Button>
+            <Form method="post">
+              <input
+                type="hidden"
+                name="intent"
+                value={Intents.REMOVE_TEAM_MEMBER}
+              />
+              <LoadingButton
+                type="submit"
+                variant="destructive"
+                loading={isRemoving}
+              >
+                {t('settings.share.remove.confirm')}
+              </LoadingButton>
+            </Form>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }

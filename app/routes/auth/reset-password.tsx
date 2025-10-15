@@ -1,14 +1,6 @@
 import jwt from 'jsonwebtoken'
 import { useTranslation } from 'react-i18next'
-import {
-  type LoaderFunctionArgs,
-  type ActionFunctionArgs,
-  data,
-  Form,
-  type MetaFunction,
-  useActionData,
-  useNavigation,
-} from 'react-router'
+import { data, Form, useActionData, useNavigation } from 'react-router'
 import {
   findUserByEmail,
   updateUserResetPasswordToken,
@@ -29,11 +21,9 @@ import { Label } from '~/components/ui/label'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { cn, getBaseUrl } from '~/lib/utils'
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-  return [{ title: data?.pageTitle }]
-}
+import { Route } from '.react-router/types/app/routes/auth/+types/reset-password'
 
-export async function action({ request }: ActionFunctionArgs) {
+export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData()
   const t = await i18next.getFixedT(request, 'pages')
   const tEmail = await i18next.getFixedT(request, 'email')
@@ -74,7 +64,7 @@ export async function action({ request }: ActionFunctionArgs) {
   return { success: true }
 }
 
-export async function loader({ request }: LoaderFunctionArgs) {
+export async function loader({ request }: Route.LoaderArgs) {
   const logoutHeaders = await getDestroySessionHeaders(request)
   const t = await i18next.getFixedT(request, 'pages')
 
@@ -88,66 +78,70 @@ export async function loader({ request }: LoaderFunctionArgs) {
   )
 }
 
-export default function ResetPassword() {
+export default function ResetPassword({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation('pages')
   const navigation = useNavigation()
 
   const data = useActionData<typeof action>()
 
   return (
-    <div className="flex h-screen items-center justify-center">
-      <div className={cn('flex flex-col gap-6')}>
-        <Card>
-          {data?.success ? (
-            <>
-              <CardHeader>
-                <CardTitle className="text-2xl">
-                  {t('reset-password.success.title')}
-                </CardTitle>
-                <CardDescription>
-                  {t('reset-password.success.description')}
-                </CardDescription>
-              </CardHeader>
-            </>
-          ) : (
-            <>
-              <CardHeader>
-                <CardTitle className="text-2xl">
-                  {t('reset-password.card-title')}
-                </CardTitle>
-                <CardDescription>
-                  {t('reset-password.card-description')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Form method="post">
-                  <div className="flex flex-col gap-6">
-                    <div className="grid gap-2">
-                      <Label htmlFor="email">
-                        {t('reset-password.email-label')}
-                      </Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder={t('reset-password.email-placeholder')}
-                        name="email"
-                      />
-                    </div>
+    <>
+      <title>{loaderData.pageTitle}</title>
 
-                    <LoadingButton
-                      type="submit"
-                      className="w-full"
-                      loading={navigation.state === 'submitting'}
-                    >
-                      {t('reset-password.submit-button')}
-                    </LoadingButton>
-                  </div>
-                </Form>
-              </CardContent>
-            </>
-          )}
-        </Card>
+      <div className="flex h-screen items-center justify-center">
+        <div className={cn('flex flex-col gap-6')}>
+          <Card>
+            {data?.success ? (
+              <>
+                <CardHeader>
+                  <CardTitle className="text-2xl">
+                    {t('reset-password.success.title')}
+                  </CardTitle>
+                  <CardDescription>
+                    {t('reset-password.success.description')}
+                  </CardDescription>
+                </CardHeader>
+              </>
+            ) : (
+              <>
+                <CardHeader>
+                  <CardTitle className="text-2xl">
+                    {t('reset-password.card-title')}
+                  </CardTitle>
+                  <CardDescription>
+                    {t('reset-password.card-description')}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Form method="post">
+                    <div className="flex flex-col gap-6">
+                      <div className="grid gap-2">
+                        <Label htmlFor="email">
+                          {t('reset-password.email-label')}
+                        </Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          placeholder={t('reset-password.email-placeholder')}
+                          name="email"
+                        />
+                      </div>
+
+                      <LoadingButton
+                        type="submit"
+                        className="w-full"
+                        loading={navigation.state === 'submitting'}
+                      >
+                        {t('reset-password.submit-button')}
+                      </LoadingButton>
+                    </div>
+                  </Form>
+                </CardContent>
+              </>
+            )}
+          </Card>
+        </div>
       </div>
-    </div>
+    </>
   )
 }
