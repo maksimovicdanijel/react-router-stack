@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate, Form, redirect, useNavigation } from 'react-router'
 import { redirectWithSuccess } from 'remix-toast'
+import { type Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/remove-member'
 import { isAuthenticated } from '~/.server/auth'
 import { removeOrganizationMember } from '~/.server/db/organization-account'
 import i18next from '~/.server/i18next'
@@ -15,7 +16,6 @@ import {
 } from '~/components/ui/dialog'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { Intents } from '~/lib/constants'
-import { Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/remove-member'
 
 export async function loader({ request }: Route.LoaderArgs) {
   const t = await i18next.getFixedT(request, 'pages')

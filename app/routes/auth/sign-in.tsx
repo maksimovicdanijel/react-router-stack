@@ -9,11 +9,11 @@ import {
   Form,
   Link,
   useActionData,
-  useLoaderData,
   useNavigation,
 } from 'react-router'
 import { getToast } from 'remix-toast'
 import { z } from 'zod'
+import { type Route } from '.react-router/types/app/routes/auth/+types/sign-in'
 import { auth, authenticator, redirectWithNewSession } from '~/.server/auth'
 import { STRATEGY_NAME as FORM_STRATEGY_NAME } from '~/.server/auth-strategies/form'
 import i18next from '~/.server/i18next'
@@ -36,8 +36,6 @@ import { Input } from '~/components/ui/input'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { Intents } from '~/lib/constants'
 import { cn } from '~/lib/utils'
-
-import { Route } from '.react-router/types/app/routes/auth/+types/sign-in'
 
 const signInSchema = (t: TFunction<'pages'>) =>
   z.object({

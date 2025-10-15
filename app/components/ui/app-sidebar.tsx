@@ -1,16 +1,6 @@
-import {
-  BanknotesIcon,
-  ArrowTrendingUpIcon,
-  Cog6ToothIcon,
-} from '@heroicons/react/24/outline'
+import { Cog6ToothIcon } from '@heroicons/react/24/outline'
 import { type TFunction } from 'i18next'
-import {
-  HomeIcon,
-  CreditCardIcon,
-  ChartPieIcon,
-  ShellIcon,
-  ChevronDown,
-} from 'lucide-react'
+import { HomeIcon, ShellIcon, ChevronDown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router'
 import { NavUser } from '~/components/nav-user'
@@ -81,7 +71,7 @@ export function AppSidebar({ user }: Props) {
       <SidebarHeader>
         <SidebarGroup>
           <h1 className="flex h-[60px] items-center gap-4 text-xl font-bold">
-            <ShellIcon className="size-8 text-primary" />
+            <ShellIcon className="text-primary size-8" />
             {
               // eslint-disable-next-line i18next/no-literal-string
             }

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { data, redirect } from 'react-router'
 import { getToast } from 'remix-toast'
 
-import { Route } from '.react-router/types/app/routes/auth/+types/account-deleted'
+import { type Route } from '.react-router/types/app/routes/auth/+types/account-deleted'
 
 export async function loader({ request }: Route.LoaderArgs) {
   const { toast, headers } = await getToast(request)

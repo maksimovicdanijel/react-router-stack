@@ -1,4 +1,4 @@
-import { type OrganizationAccountRole, type Prisma } from '@prisma/client'
+import { type OrganizationAccountRole } from '@prisma/client'
 import { type EntityFunctionOptions, prisma } from '~/.server/db/client'
 
 export function getOrganizationMembers(organizationId: string) {

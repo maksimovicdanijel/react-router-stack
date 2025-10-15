@@ -1,15 +1,9 @@
-import type { Route } from '.react-router/types/app/routes/dashboard/settings/+types/general'
 import { parseWithZod } from '@conform-to/zod'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Outlet,
-  data,
-  redirectDocument,
-  useActionData,
-  useLoaderData,
-} from 'react-router'
+import { Outlet, data, redirectDocument, useActionData } from 'react-router'
 import { getToast } from 'remix-toast'
+import { type Route } from '.react-router/types/app/routes/dashboard/settings/+types/general'
 import { hashPassword, isAuthenticated } from '~/.server/auth'
 import { settingsCookie } from '~/.server/cookies'
 import { updateUser } from '~/.server/db/user'

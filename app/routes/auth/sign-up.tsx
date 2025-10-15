@@ -8,10 +8,10 @@ import {
   Form,
   Link,
   useActionData,
-  useLoaderData,
   useNavigation,
 } from 'react-router'
 import { z } from 'zod'
+import { type Route } from '.react-router/types/app/routes/auth/+types/sign-up'
 import {
   authenticator,
   isNotAuthenticated,
@@ -44,8 +44,6 @@ import { Input } from '~/components/ui/input'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { Intents } from '~/lib/constants'
 import { cn } from '~/lib/utils'
-
-import { Route } from '.react-router/types/app/routes/auth/+types/sign-up'
 
 const signUpSchema = (t: TFunction<'pages'>) =>
   z

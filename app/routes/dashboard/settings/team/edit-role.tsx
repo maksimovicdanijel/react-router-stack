@@ -1,15 +1,8 @@
 import { OrganizationAccountRole } from '@prisma/client'
 import { useTranslation } from 'react-i18next'
-import {
-  useNavigate,
-  Form,
-  redirect,
-  useNavigation,
-  useLoaderData,
-  data,
-  type MetaFunction,
-} from 'react-router'
+import { useNavigate, Form, redirect, useNavigation, data } from 'react-router'
 import { redirectWithSuccess } from 'remix-toast'
+import { type Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/edit-role'
 import { isAuthenticated } from '~/.server/auth'
 import {
   getOrganizationMemberById,
@@ -35,7 +28,6 @@ import {
   SelectValue,
 } from '~/components/ui/select'
 import { Intents } from '~/lib/constants'
-import { Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/edit-role'
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const t = await i18next.getFixedT(request, 'pages')

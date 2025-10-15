@@ -6,15 +6,16 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
-  useLoaderData,
 } from 'react-router'
 
 import './globals.css'
 
+import  { type Route } from '.react-router/types/app/+types/root'
 import i18next from '~/.server/i18next'
 import { getUserTheme } from '~/.server/theme.server'
 import { ThemeHintCheck } from '~/components/ThemeHint'
 import { Toaster } from '~/components/ui/toaster'
+
 
 export async function loader({ request }: LoaderFunctionArgs) {
   let locale = await i18next.getLocale(request)
@@ -24,8 +25,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
   return { locale, theme }
 }
 
-export default function App() {
-  const { locale, theme } = useLoaderData<typeof loader>()
+export default function App({ loaderData }: Route.ComponentProps) {
+  const { locale, theme } = loaderData
 
   const { i18n } = useTranslation()
 

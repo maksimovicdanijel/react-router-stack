@@ -1,7 +1,9 @@
-import { type LoaderFunctionArgs, Outlet, useLoaderData } from 'react-router'
+import { type LoaderFunctionArgs, Outlet } from 'react-router'
+import  { type Route } from '.react-router/types/app/routes/dashboard/+types/_layout'
 import { isAuthenticated } from '~/.server/auth'
 import { AppSidebar } from '~/components/ui/app-sidebar'
 import { SidebarProvider, SidebarTrigger } from '~/components/ui/sidebar'
+
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { user } = await isAuthenticated(request)
@@ -9,8 +11,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   return { user }
 }
 
-export default function DashboardLayout() {
-  const { user } = useLoaderData<typeof loader>()
+export default function DashboardLayout({ loaderData }: Route.ComponentProps) {
+  const { user } = loaderData
 
   return (
     <div className="flex gap-2">

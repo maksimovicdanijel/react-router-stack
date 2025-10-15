@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken'
 import { useTranslation } from 'react-i18next'
 import { data, Form, useActionData, useNavigation } from 'react-router'
+import { type Route } from '.react-router/types/app/routes/auth/+types/reset-password'
 import {
   findUserByEmail,
   updateUserResetPasswordToken,
@@ -21,7 +22,6 @@ import { Label } from '~/components/ui/label'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { cn, getBaseUrl } from '~/lib/utils'
 
-import { Route } from '.react-router/types/app/routes/auth/+types/reset-password'
 
 export async function action({ request }: Route.ActionArgs) {
   const formData = await request.formData()

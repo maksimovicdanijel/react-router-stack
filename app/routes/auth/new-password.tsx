@@ -3,16 +3,11 @@ import { parseWithZod } from '@conform-to/zod'
 import { type TFunction } from 'i18next'
 import { TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import {
-  Form,
-  redirect,
-  useActionData,
-  useLoaderData,
-  useNavigation,
-} from 'react-router'
+import { Form, redirect, useActionData, useNavigation } from 'react-router'
 
 import { redirectWithSuccess } from 'remix-toast'
 import { z } from 'zod'
+import { type Route } from '.react-router/types/app/routes/auth/+types/new-password'
 import { hashPassword } from '~/.server/auth'
 
 import { findUserByResetToken, updateUserPassword } from '~/.server/db/user'
@@ -36,8 +31,6 @@ import { Input } from '~/components/ui/input'
 import { Label } from '~/components/ui/label'
 import { LoadingButton } from '~/components/ui/loading-button'
 import { cn } from '~/lib/utils'
-
-import { Route } from '.react-router/types/app/routes/auth/+types/new-password'
 
 const newPasswordSchema = (t: TFunction<'pages'>) =>
   z.object({

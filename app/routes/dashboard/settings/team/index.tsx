@@ -2,14 +2,9 @@ import { InviteStatus } from '@prisma/client'
 import { MoreVertical, Plus } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Link,
-  Outlet,
-  useLoaderData,
-  type LoaderFunctionArgs,
-  data,
-} from 'react-router'
+import { Link, Outlet, data } from 'react-router'
 import { getToast } from 'remix-toast'
+import { type Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/index'
 import { isAuthenticated } from '~/.server/auth'
 import { getOrganizationMembers } from '~/.server/db/organization-account'
 import { getActiveInvitesForOrganization } from '~/.server/db/organization-invite'
@@ -33,7 +28,6 @@ import {
 } from '~/components/ui/table'
 import { useToast } from '~/components/ui/use-toast'
 
-import { Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/index'
 
 export async function loader({ request }: Route.LoaderArgs) {
   const t = await i18next.getFixedT(request, 'pages')

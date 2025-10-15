@@ -1,7 +1,7 @@
 import { redirect } from 'react-router'
+import { type Route } from '.react-router/types/app/routes/auth/+types/sign-out'
 import { getDestroySessionHeaders } from '~/.server/sessions'
 
-import { Route } from '.react-router/types/app/routes/auth/+types/sign-out'
 
 export async function action({ request }: Route.ActionArgs) {
   return redirect('/sign-in', {

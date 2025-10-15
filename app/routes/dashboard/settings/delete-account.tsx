@@ -1,6 +1,5 @@
-import { Route } from '.react-router/types/app/routes/dashboard/settings/+types/delete-account'
-import { type ActionFunctionArgs } from 'react-router'
 import { redirectWithSuccess } from 'remix-toast'
+import { type Route } from '.react-router/types/app/routes/dashboard/settings/+types/delete-account'
 import { isAuthenticated } from '~/.server/auth'
 import { deleteUser } from '~/.server/db/user'
 import i18next from '~/.server/i18next'

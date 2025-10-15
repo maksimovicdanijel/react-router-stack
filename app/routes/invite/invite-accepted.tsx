@@ -1,14 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import {
-  Link,
-  redirect,
-  useLoaderData,
-} from 'react-router'
+import { Link } from 'react-router'
+import { type Route } from '.react-router/types/app/routes/invite/+types/invite-accepted'
 import { isAuthenticated } from '~/.server/auth'
-import { sessionStorage } from '~/.server/sessions'
 import { Button } from '~/components/ui/button'
 import { Card, CardHeader, CardTitle, CardFooter } from '~/components/ui/card'
-import { Route } from '.react-router/types/app/routes/invite/+types/invite-accepted'
 
 export async function loader({ request }: Route.LoaderArgs) {
   await isAuthenticated(request)
@@ -25,7 +20,6 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 export default function InviteAccepted() {
   const { t } = useTranslation('pages')
-  useLoaderData<typeof loader>()
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center p-4">

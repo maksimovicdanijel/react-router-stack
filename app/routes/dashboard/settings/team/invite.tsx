@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { Form, Link, useActionData, useNavigation } from 'react-router'
 import { redirectWithSuccess } from 'remix-toast'
 import { z } from 'zod'
+import { type Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/invite'
 import { isAuthenticated } from '~/.server/auth'
 import { findOrganizationById } from '~/.server/db/organization'
 import { createOrganizationInvite } from '~/.server/db/organization-invite'
@@ -39,7 +40,6 @@ import {
   SelectValue,
 } from '~/components/ui/select'
 import { getBaseUrl } from '~/lib/utils'
-import { Route } from '.react-router/types/app/routes/dashboard/settings/team/+types/invite'
 
 const inviteSchema = (t: TFunction<'pages'>) =>
   z.object({

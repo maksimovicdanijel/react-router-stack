@@ -1,8 +1,8 @@
 import { redirectWithWarning } from 'remix-toast'
+import { type Route } from '.react-router/types/app/routes/auth/google/+types/callback'
 import { authenticator, redirectWithNewSession } from '~/.server/auth'
 import { STRATEGY_NAME as GOOGLE_STRATEGY_NAME } from '~/.server/auth-strategies/google'
 
-import { Route } from '.react-router/types/app/routes/auth/google/+types/callback'
 
 export async function loader({ request }: Route.LoaderArgs) {
   const user = await authenticator.authenticate(GOOGLE_STRATEGY_NAME, request)
