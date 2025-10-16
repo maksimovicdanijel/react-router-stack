@@ -62,7 +62,7 @@ export async function action({ request }: Route.ActionArgs) {
 
   if (user) {
     return redirectWithNewSession({
-      redirectTo: '/',
+      redirectTo: '/dashboard',
       user,
       request,
     })
